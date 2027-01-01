@@ -227,6 +227,8 @@ pub fn delete_dimension_network(
             }
         }
 
+        // After the buildings, because delete_building can write to the chunk
+        ctx.db.terrain_chunk_state().dimension().delete(dimension.0);
         ctx.db.dimension_description_state().entity_id().delete(dimension.1);
     }
 
