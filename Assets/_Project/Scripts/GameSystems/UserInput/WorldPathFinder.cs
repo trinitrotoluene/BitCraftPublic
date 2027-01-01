@@ -2687,8 +2687,12 @@ public static partial class WorldPathFinder
     //Hard-coded to 1 chunk for performance reasons
     private static InteriorShapeDesc CachedInteriorShape;
     private static int CachedInteriorShapeId;
+    private static bool CachedInteriorHasTerrain;
     const int INTERIOR_CACHED_MAP_WIDTH = TerrainChunkState.Width * 3;
     const int INTERIOR_CACHED_MAP_HEIGHT = TerrainChunkState.Height * 3;
+    //Walkable range on terrain outside of the interior shape. Same as INTERIOR_TERRAIN_WALKABLE_RANGE on the server
+    const int INTERIOR_TERRAIN_MIN_WALKABLE = 3;
+    const int INTERIOR_TERRAIN_MAX_WALKABLE = 92;
     private static readonly FootprintType[,] InteriorFootprintMap = new FootprintType[INTERIOR_CACHED_MAP_WIDTH, INTERIOR_CACHED_MAP_HEIGHT];
 
     public static void CacheInterior()
@@ -2708,19 +2712,24 @@ public static partial class WorldPathFinder
             CachedInteriorShapeId = 0;
             return;
         }
-        if (instance.InteriorShapeId == CachedInteriorShapeId)
+        var hasTerrain = curDimension.HasInteriorTerrain;
+        if (instance.InteriorShapeId == CachedInteriorShapeId && hasTerrain == CachedInteriorHasTerrain)
         {
             return;
         }
 
         CachedInteriorShapeId = instance.InteriorShapeId;
+        CachedInteriorHasTerrain = hasTerrain;
         CachedInteriorShape = SpacetimeService.conn.Db.InteriorShapeDesc.Id.Find(CachedInteriorShapeId);
 
         for (int x = 0; x < INTERIOR_CACHED_MAP_WIDTH; x++)
         {
             for (int y = 0; y < INTERIOR_CACHED_MAP_HEIGHT; y++)
             {
-                InteriorFootprintMap[x, y] = FootprintType.Hitbox;
+                var isOpenTerrain = hasTerrain &&
+                    x >= INTERIOR_TERRAIN_MIN_WALKABLE && x <= INTERIOR_TERRAIN_MAX_WALKABLE &&
+                    y >= INTERIOR_TERRAIN_MIN_WALKABLE && y <= INTERIOR_TERRAIN_MAX_WALKABLE;
+                InteriorFootprintMap[x, y] = isOpenTerrain ? FootprintType.Walkable : FootprintType.Hitbox;
             }
         }
 

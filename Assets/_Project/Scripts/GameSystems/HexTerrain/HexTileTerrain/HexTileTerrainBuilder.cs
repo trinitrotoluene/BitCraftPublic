@@ -100,10 +100,11 @@ namespace BitCraft.Tools
         private void SpawnColumns(LargeHexTile largeHexTile, HexTileTemplate hexTileTemplate, Vector3 position, Quaternion rotation, int lowestNeighborElevation, int elevation)
         {
             var currentElevation = Mathf.Min(lowestNeighborElevation, elevation) - 9;
+            var visualOffset = GetVisualGroundOffset(largeHexTile);
 
             while (currentElevation < elevation)
             {
-                position.y = currentElevation;
+                position.y = currentElevation + visualOffset;
                 var currentVisibleElevation = elevation - currentElevation;
 
                 var stackingColumn = hexTileTemplate.GetStackingColumn(currentVisibleElevation);
@@ -327,7 +328,7 @@ namespace BitCraft.Tools
 
         private void SpawnTopDecoration(SmallHexTile smallHexTile, GameObject prefabPrototype, int elevation, Quaternion rotation, Vector3 scale)
         {
-            var matrix = Matrix4x4.TRS(smallHexTile.ToCenterPosition(elevation), rotation, scale);
+            var matrix = Matrix4x4.TRS(smallHexTile.ToCenterPosition(elevation + GetVisualGroundOffset(smallHexTile.ParentLargeTile)), rotation, scale);
             var matrixArray = GetOrCreateMatrixArray(prefabPrototype, DecorationMatrixArrayCapacity);
             var index = matrixArray.Add(matrix);
             var hexTileObject = new HexTileObject(matrixArray, index);
@@ -488,13 +489,19 @@ namespace BitCraft.Tools
 
         protected abstract bool TryGetPavement(SmallHexTile smallHexTile, out PavedTileState pavedTileState);
         protected abstract bool HasFootprint(SmallHexTile smallHexTile);
+        protected virtual LargeHexTile ClampToTerrain(LargeHexTile largeHexTile) => largeHexTile.ClampToRegion();
+
+        /// <summary>
+        /// Height to add to the drawn ground. Negative below a house, so that the ground does not show through the floor. The elevation stays the same.
+        /// </summary>
+        protected virtual float GetVisualGroundOffset(LargeHexTile largeHexTile) => 0f;
 
         protected void BuildHexTile(LargeHexTile largeHexTile)
         {
             try
             {
                 var position = largeHexTile.ToCenterPosition();
-                var clampedTile = largeHexTile.ClampToRegion();
+                var clampedTile = ClampToTerrain(largeHexTile);
 
                 if (!TryGetElevationAndWaterLevel(clampedTile, out var elevation, out var waterLevel))
                 {
@@ -640,7 +647,9 @@ namespace BitCraft.Tools
                     return;
                 }
 
-                var matrix = Matrix4x4.TRS(TerrainChunks.Position(smallHexTile), Quaternion.identity, Vector3.one);
+                DestroyPavement(smallHexTile); // The insert event and the build of the hex tile can both add the same pavement
+                var position = TerrainChunks.Position(smallHexTile) + Vector3.up * GetVisualGroundOffset(smallHexTile.ParentLargeTile);
+                var matrix = Matrix4x4.TRS(position, Quaternion.identity, Vector3.one);
                 var matrixArray = GetOrCreateMatrixArray(prefab, PavementMatrixArrayCapacity);
                 var index = matrixArray.Add(matrix);
                 var hexTileObject = new HexTileObject(matrixArray, index);
@@ -1012,6 +1021,13 @@ namespace BitCraft.Tools
         private int _radius;
         private LargeHexTile _origin;
 
+        // Values for the dimension of _origin. They are read for each tile.
+        private bool _drawsTerrain;
+        private bool _hasInteriorTerrain;
+        private Biome? _islandBiome;
+        private readonly HashSet<SmallHexTile> _interiorTilesWithoutGrass = new();
+        private readonly Dictionary<LargeHexTile, float> _groundOffsets = new();
+
         #region Constructor
 
         public PlayModeHexTileTerrainBuilder(TerrainInstanceRenderer renderer, Transform terrainRoot, GameObject fallbackHexTilePrefab, HexTerrainData hexTerrainData, LargeHexTile origin, int radius)
@@ -1025,7 +1041,8 @@ namespace BitCraft.Tools
 
             _snowHidesGrass = GlobalSnowController.HidesGrass;
             SetTopDecorationDensity(_snowHidesGrass ? 0 : (int)UserPrefs.GrassDensity);
-            if (_origin.Dimension == Dimensions.OVERWORLD)
+            PrepareDimension(_origin.Dimension);
+            if (_drawsTerrain)
             {
                 SpawnHexTilesInRadius(_origin, _radius);
             }
@@ -1199,6 +1216,74 @@ namespace BitCraft.Tools
             ScheduleGPUInstancerUpdate();
         }
 
+        /// <summary>
+        /// Reads the values that the tiles of a dimension need: if it has terrain to draw, the theme of the island, and the tiles of the house.
+        /// Call this before you build the tiles of a different dimension.
+        /// </summary>
+        private void PrepareDimension(uint dimension)
+        {
+            var description = DimensionDescriptionState.Get(dimension);
+            _hasInteriorTerrain = description?.HasInteriorTerrain ?? false;
+            _drawsTerrain = dimension == Dimensions.OVERWORLD || _hasInteriorTerrain;
+            _islandBiome = _hasInteriorTerrain ? PlayerHousingState.CurrentIslandBiome : null;
+
+            _interiorTilesWithoutGrass.Clear();
+            _groundOffsets.Clear();
+            if (_hasInteriorTerrain)
+            {
+                CacheHouseTiles(description);
+            }
+        }
+
+        private void CacheHouseTiles(DimensionDescriptionState description)
+        {
+            // Also the tiles next to the shape, so that grass does not clip into the walls
+            var shape = InteriorShapeDesc.Get(InteriorInstanceDesc.Get(description.InteriorInstanceId).InteriorShapeId);
+            var shapeTiles = new HashSet<SmallHexTile>();
+            var houseTiles = new HashSet<SmallHexTile>();
+            foreach (var footprint in shape.Footprint)
+            {
+                var smallHexTile = SmallHexTile.FromOffsetCoordinates(footprint.X - shape.MinX, footprint.Z - shape.MinZ, description.DimensionId);
+                _interiorTilesWithoutGrass.UnionWith(SmallHexTile.CoordinatesInRadius(smallHexTile, 1));
+                shapeTiles.Add(smallHexTile);
+
+                // The walls are next to the walkable tiles. The shape also has a hitbox tile at the corner of the chunk, which is not part of the house.
+                if (footprint.FootprintType == FootprintType.Walkable)
+                {
+                    houseTiles.UnionWith(SmallHexTile.CoordinatesInRadius(smallHexTile, 1));
+                }
+            }
+
+            // The door is the only gap in the walls. The doorstep continues outside of it.
+            foreach (var door in houseTiles.Except(shapeTiles).ToList())
+            {
+                houseTiles.UnionWith(SmallHexTile.CoordinatesInRadius(door, 1));
+            }
+
+            CacheGroundOffsets(houseTiles);
+        }
+
+        /// <summary>
+        /// The floor of the house model is at the elevation of the terrain, and some parts of it are lower. Thus the ground below it must be lower too.
+        /// </summary>
+        private void CacheGroundOffsets(HashSet<SmallHexTile> houseTiles)
+        {
+            const int smallHexTilesPerLargeHexTile = 13; // With the 6 corners, which are shared with the neighbors
+            const float offsetBelowHouse = -0.6f;
+            const float offsetAtWalls = -0.2f; // A part of the tile is outside, where a larger offset is visible
+
+            var largeHexTiles = houseTiles.SelectMany(smallHexTile =>
+            {
+                var (a, b, c) = smallHexTile.TerrainCoordinates();
+                return smallHexTile.IsCorner ? new[] { a, b, c } : new[] { a };
+            });
+
+            foreach (var group in largeHexTiles.GroupBy(largeHexTile => largeHexTile))
+            {
+                _groundOffsets[group.Key] = group.Count() == smallHexTilesPerLargeHexTile ? offsetBelowHouse : offsetAtWalls;
+            }
+        }
+
         private void SpawnHexTilesInRadius(LargeHexTile origin, int radius)
         {
             foreach (var largeHexTile in origin.CoordinatesInRadius(radius))
@@ -1287,6 +1372,12 @@ namespace BitCraft.Tools
                 return false;
             }
 
+            if (_hasInteriorTerrain)
+            {
+                TryGetElevationAndWaterLevel(largeHexTile, out var elevation, out var waterLevel);
+                biome = elevation < waterLevel ? Biome.Ocean : _islandBiome ?? biome;
+            }
+
             var biomeIndex = (int)biome;
             if (_hexTerrainData.LayersData == null || _hexTerrainData.LayersData.Length - 1 < biomeIndex)
             {
@@ -1310,8 +1401,25 @@ namespace BitCraft.Tools
             return false;
         }
 
-        protected override bool HasFootprint(SmallHexTile smallHexTile) => FootprintTileState.TryGetFootprintsOnLocation(smallHexTile, out var footprints) &&
+        protected override bool HasFootprint(SmallHexTile smallHexTile) => _interiorTilesWithoutGrass.Contains(smallHexTile) ||
+                                                                           FootprintTileState.TryGetFootprintsOnLocation(smallHexTile, out var footprints) &&
                                                                            footprints.Any(a => a.FootprintType != FootprintType.Perimeter);
+
+        protected override LargeHexTile ClampToTerrain(LargeHexTile largeHexTile)
+        {
+            if (!_hasInteriorTerrain)
+            {
+                return base.ClampToTerrain(largeHexTile);
+            }
+
+            // An interior has only one chunk. All tiles at its border are sea, so this also gives the sea around the chunk.
+            var offset = largeHexTile.ToOffsetCoordinates();
+            offset.X = Mathf.Clamp(offset.X, 0, TerrainChunkState.Width - 1);
+            offset.Z = Mathf.Clamp(offset.Z, 0, TerrainChunkState.Height - 1);
+            return LargeHexTile.FromOffsetCoordinates(offset);
+        }
+
+        protected override float GetVisualGroundOffset(LargeHexTile largeHexTile) => _groundOffsets.GetValueOrDefault(largeHexTile);
 
         #endregion
 
@@ -1324,26 +1432,27 @@ namespace BitCraft.Tools
                 return;
             }
 
-            if (_origin.Dimension == Dimensions.OVERWORLD && newOrigin.Dimension != Dimensions.OVERWORLD)
+            if (_drawsTerrain && _origin.Dimension != newOrigin.Dimension)
             {
                 DestroyAllHexTiles();
                 ScheduleGPUInstancerUpdate();
 
                 _origin = default;
-                return;
+                _drawsTerrain = false;
             }
 
-            if (_origin.Dimension != Dimensions.OVERWORLD && newOrigin.Dimension == Dimensions.OVERWORLD)
+            if (!_drawsTerrain)
             {
+                PrepareDimension(newOrigin.Dimension);
+                if (!_drawsTerrain)
+                {
+                    return;
+                }
+
                 SpawnHexTilesInRadius(newOrigin, _radius);
                 ScheduleGPUInstancerUpdate();
 
                 _origin = newOrigin;
-                return;
-            }
-
-            if (newOrigin.Dimension != Dimensions.OVERWORLD)
-            {
                 return;
             }
 

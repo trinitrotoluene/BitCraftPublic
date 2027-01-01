@@ -19,6 +19,11 @@ namespace BitCraft.Spacetime
         {
             return TryGet(EntityId, out var _);
         }
+
+        /// <summary>
+        /// True for an interior with its own terrain, for example the island of a player house. Other interiors have a flat chunk that is not drawn.
+        /// </summary>
+        public bool HasInteriorTerrain => (SpacetimeService.conn.Db.InteriorInstanceDesc.Id.Find(InteriorInstanceId)?.InteriorTerrainId ?? 0) != 0;
     }
 }
 

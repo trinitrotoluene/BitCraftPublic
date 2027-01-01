@@ -22,6 +22,9 @@ namespace BitCraft.StaticData
         public InteriorEnvironment environment;
 
         [StaticDataFilterable]
+        public InteriorTerrain terrain;
+
+        [StaticDataFilterable]
         public Biome biome;
 
         [StaticDataFilterable]
@@ -75,6 +78,7 @@ namespace BitCraft.StaticData
                 MinAngle = cameraAngle.x,
                 MaxAngle = cameraAngle.y,
                 IntertiorEnvironmentId = environment?.id,
+                InteriorTerrainId = terrain != null ? terrain.id : 0,
             };
         }
 

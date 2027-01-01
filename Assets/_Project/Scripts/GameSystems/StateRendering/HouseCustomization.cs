@@ -36,6 +36,12 @@ namespace BitCraft
                 return;
             }
 
+            if (Dimensions.CurrentDimension.HasInteriorTerrain)
+            {
+                HideVoid();
+                HideEntranceHallway();
+            }
+
             InstantiateInterior();
             SpacetimeService.conn.Db.PlayerHousingCustomizationState.OnInsert += PlayerHousingCustomizationState_OnInsert;
             SpacetimeService.conn.Db.PlayerHousingCustomizationState.OnUpdate += PlayerHousingCustomizationState_OnUpdate; ;
@@ -61,6 +67,34 @@ namespace BitCraft
 
             SpacetimeService.conn.Db.PlayerHousingCustomizationState.OnInsert -= PlayerHousingCustomizationState_OnInsert;
             SpacetimeService.conn.Db.PlayerHousingCustomizationState.OnUpdate -= PlayerHousingCustomizationState_OnUpdate;
+        }
+
+        // The prefabs have black boxes and fades around the rooms. They would cover the terrain.
+        private void HideVoid()
+        {
+            //In some prefabs this component is not on the top object, so search from the root
+            foreach (var child in transform.root.GetComponentsInChildren<Transform>(true))
+            {
+                if (child.name.StartsWith("voidBox", StringComparison.OrdinalIgnoreCase) || child.name.StartsWith("depth", StringComparison.OrdinalIgnoreCase))
+                {
+                    child.gameObject.SetActive(false);
+                }
+            }
+        }
+
+        // The stone and plank walls have a short hallway outside the door, which went into the void. Players would walk through its walls.
+        private void HideEntranceHallway()
+        {
+            //Use the mesh names, because the object names are not the same in all prefabs
+            foreach (var filter in transform.root.GetComponentsInChildren<MeshFilter>(true))
+            {
+                var meshName = filter.sharedMesh != null ? filter.sharedMesh.name : string.Empty;
+                if (meshName is "walls" or "doorFrame1" or "t5_fence_post" or "group35_polySurface164" or "group37_polySurface164")
+                {
+                    //Only the renderer, because some of these objects have the inner door frame as a child
+                    filter.GetComponent<Renderer>().enabled = false;
+                }
+            }
         }
 
         void InstantiateInterior()
