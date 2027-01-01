@@ -418,6 +418,9 @@ pub fn inventory_index_for_function(ctx: &ReducerContext, building_id: i32, func
     ret_val
 }
 
+// Small tiles on each axis of the single chunk of an interior (0 to 95). The client uses the same range.
+const INTERIOR_TERRAIN_WALKABLE_RANGE: std::ops::RangeInclusive<i32> = 3..=92;
+
 pub fn is_interior_tile_walkable(ctx: &ReducerContext, coord: SmallHexTile) -> bool {
     if coord.dimension != dimensions::OVERWORLD {
         let dimension_description = ctx.db.dimension_description_state().dimension_id().find(coord.dimension).unwrap();
@@ -429,9 +432,19 @@ pub fn is_interior_tile_walkable(ctx: &ReducerContext, coord: SmallHexTile) -> b
             .unwrap();
         let shape = ctx.db.interior_shape_desc().id().find(interior.interior_shape_id).unwrap();
         let offset_coord = OffsetCoordinatesSmall::from(coord);
-        return shape.footprint.iter().any(|f| {
-            f.x - shape.min_x == offset_coord.x && f.z - shape.min_z == offset_coord.z && f.footprint_type != FootprintType::Hitbox
-        });
+        let shape_tile = shape
+            .footprint
+            .iter()
+            .find(|f| f.x - shape.min_x == offset_coord.x && f.z - shape.min_z == offset_coord.z);
+        return match shape_tile {
+            Some(tile) => tile.footprint_type != FootprintType::Hitbox,
+            // Outside the shape, the terrain is open up to the border of its chunk
+            None => {
+                interior.interior_terrain_id != 0
+                    && INTERIOR_TERRAIN_WALKABLE_RANGE.contains(&offset_coord.x)
+                    && INTERIOR_TERRAIN_WALKABLE_RANGE.contains(&offset_coord.z)
+            }
+        };
     }
     true // although this is NOT inside an interior
 }

@@ -167,6 +167,9 @@ pub fn clear_staged_static_data(ctx: &ReducerContext) -> Result<(), String> {
     for r in ctx.db.staged_hexite_exchange_entry_desc().iter() {
         ctx.db.staged_hexite_exchange_entry_desc().delete(r);
     }
+    for r in ctx.db.staged_housing_island_desc().iter() {
+        ctx.db.staged_housing_island_desc().delete(r);
+    }
     for r in ctx.db.staged_interior_environment_desc().iter() {
         ctx.db.staged_interior_environment_desc().delete(r);
     }
@@ -190,6 +193,9 @@ pub fn clear_staged_static_data(ctx: &ReducerContext) -> Result<(), String> {
     }
     for r in ctx.db.staged_interior_spawn_random_group_desc().iter() {
         ctx.db.staged_interior_spawn_random_group_desc().delete(r);
+    }
+    for r in ctx.db.staged_interior_terrain_desc().iter() {
+        ctx.db.staged_interior_terrain_desc().delete(r);
     }
     for r in ctx.db.staged_item_conversion_recipe_desc().iter() {
         ctx.db.staged_item_conversion_recipe_desc().delete(r);
@@ -1074,6 +1080,20 @@ pub fn stage_hexite_exchange_entry_desc(ctx: &ReducerContext, records: Vec<Hexit
 }
 
 #[spacetimedb::reducer]
+pub fn stage_housing_island_desc(ctx: &ReducerContext, records: Vec<HousingIslandDesc>) -> Result<(), String> {
+    if !has_role(ctx, &ctx.sender(), Role::Admin) {
+        return Err("Invalid permissions".into());
+    }
+    for r in records {
+        if let Err(e) = ctx.db.staged_housing_island_desc().try_insert(r.clone()) {
+            spacetimedb::log::error!("Failed to stage record {:?}: {}", r, e);
+            return Err(e.to_string());
+        }
+    }
+    Ok(())
+}
+
+#[spacetimedb::reducer]
 pub fn stage_interior_environment_desc(ctx: &ReducerContext, records: Vec<InteriorEnvironmentDesc>) -> Result<(), String> {
     if !has_role(ctx, &ctx.sender(), Role::Admin) {
         return Err("Invalid permissions".into());
@@ -1178,6 +1198,20 @@ pub fn stage_interior_spawn_random_group_desc(ctx: &ReducerContext, records: Vec
     }
     for r in records {
         if let Err(e) = ctx.db.staged_interior_spawn_random_group_desc().try_insert(r.clone()) {
+            spacetimedb::log::error!("Failed to stage record {:?}: {}", r, e);
+            return Err(e.to_string());
+        }
+    }
+    Ok(())
+}
+
+#[spacetimedb::reducer]
+pub fn stage_interior_terrain_desc(ctx: &ReducerContext, records: Vec<InteriorTerrainDesc>) -> Result<(), String> {
+    if !has_role(ctx, &ctx.sender(), Role::Admin) {
+        return Err("Invalid permissions".into());
+    }
+    for r in records {
+        if let Err(e) = ctx.db.staged_interior_terrain_desc().try_insert(r.clone()) {
             spacetimedb::log::error!("Failed to stage record {:?}: {}", r, e);
             return Err(e.to_string());
         }
@@ -2042,6 +2076,9 @@ pub fn validate_staged_data(ctx: &ReducerContext) -> Result<(), String> {
     if ctx.db.staged_hexite_exchange_entry_desc().count() == 0 {
         return Err("Staged data for HexiteExchangeEntryDesc is empty, aborting.".into());
     }
+    if ctx.db.staged_housing_island_desc().count() == 0 {
+        return Err("Staged data for HousingIslandDesc is empty, aborting.".into());
+    }
     if ctx.db.staged_interior_environment_desc().count() == 0 {
         return Err("Staged data for InteriorEnvironmentDesc is empty, aborting.".into());
     }
@@ -2065,6 +2102,9 @@ pub fn validate_staged_data(ctx: &ReducerContext) -> Result<(), String> {
     }
     if ctx.db.staged_interior_spawn_random_group_desc().count() == 0 {
         return Err("Staged data for InteriorSpawnRandomGroupDesc is empty, aborting.".into());
+    }
+    if ctx.db.staged_interior_terrain_desc().count() == 0 {
+        return Err("Staged data for InteriorTerrainDesc is empty, aborting.".into());
     }
     if ctx.db.staged_item_conversion_recipe_desc().count() == 0 {
         return Err("Staged data for ItemConversionRecipeDesc is empty, aborting.".into());

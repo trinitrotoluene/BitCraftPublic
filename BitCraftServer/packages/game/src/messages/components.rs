@@ -1866,6 +1866,8 @@ pub struct PlayerHousingCustomizationState {
     pub entity_id: u64,
     pub wall_collectible_id: i32,
     pub floor_collectible_id: i32,
+    #[default(0)]
+    pub island_collectible_id: i32,
 }
 
 #[derive(Clone, Debug)]

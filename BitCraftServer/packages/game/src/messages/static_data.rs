@@ -110,6 +110,7 @@ pub enum CollectibleType {
     DeployableAppearanceOverride,
     FaceAccessory,
     FacialHair,
+    HousingIsland,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, spacetimedb::SpacetimeType)]
@@ -2107,6 +2108,21 @@ pub struct InteriorInstanceDesc {
     pub min_angle: f32,
     pub max_angle: f32,
     pub intertior_environment_id: Option<i32>,
+    #[default(0)]
+    pub interior_terrain_id: i32, // 0 = flat terrain
+}
+
+// Same types and cell order as TerrainChunkState
+#[static_data_staging_table(interior_terrain_desc)]
+#[spacetimedb::table(accessor = interior_terrain_desc, public)]
+#[derive(Clone, PartialEq, Debug)]
+pub struct InteriorTerrainDesc {
+    #[primary_key]
+    pub id: i32,
+
+    pub elevations: Vec<i16>,
+    pub water_levels: Vec<i16>,
+    pub water_body_types: Vec<u8>,
 }
 
 #[static_data_staging_table(interior_environment_desc)]
@@ -2575,6 +2591,17 @@ pub struct PlayerHousingDesc {
     pub rank: i32,
     pub name: String,
     pub template_building_id: i32,
+}
+
+#[static_data_staging_table(housing_island_desc)]
+#[spacetimedb::table(accessor = housing_island_desc, public)]
+#[derive(Clone, PartialEq, Debug)]
+pub struct HousingIslandDesc {
+    #[primary_key]
+    pub collectible_id: i32, // 0 = default island
+    pub biome: u8,
+    pub interior_environment_id: Option<i32>,
+    pub resource_clump_id: i32,
 }
 
 #[static_data_staging_table(empire_colors_desc)]

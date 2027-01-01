@@ -1387,6 +1387,30 @@ fn import_interior_instance_desc_internal(ctx: &ReducerContext, records: Vec<Int
 }
 
 #[spacetimedb::reducer]
+pub fn import_interior_terrain_desc(ctx: &ReducerContext, records: Vec<InteriorTerrainDesc>) -> Result<(), String> {
+    if !has_role(ctx, &ctx.sender(), Role::Admin) {
+        return Err("Invalid permissions".into());
+    }
+    import_interior_terrain_desc_internal(ctx, records)?;
+    Ok(())
+}
+fn import_interior_terrain_desc_internal(ctx: &ReducerContext, records: Vec<InteriorTerrainDesc>) -> Result<(), String> {
+    for id in ctx.db.interior_terrain_desc().iter().map(|item| item.id) {
+        ctx.db.interior_terrain_desc().id().delete(id);
+    }
+    let len: usize = records.len();
+    log::info!("Will insert {} records of type InteriorTerrainDesc", len);
+    for record in records {
+        let id = record.id;
+        if let Err(err) = ctx.db.interior_terrain_desc().try_insert(record) {
+            return Err(format!("Couldn't insert InteriorTerrainDesc record with id {id}. Error message: {err}"));
+        }
+    }
+    log::info!("Inserted {} records of type InteriorTerrainDesc", len);
+    Ok(())
+}
+
+#[spacetimedb::reducer]
 pub fn import_interior_network_desc(ctx: &ReducerContext, records: Vec<InteriorNetworkDesc>) -> Result<(), String> {
     if !has_role(ctx, &ctx.sender(), Role::Admin) {
         return Err("Invalid permissions".into());
@@ -3416,6 +3440,30 @@ fn import_distant_visible_entity_desc_internal(ctx: &ReducerContext, records: Ve
 }
 
 #[spacetimedb::reducer]
+pub fn import_housing_island_desc(ctx: &ReducerContext, records: Vec<HousingIslandDesc>) -> Result<(), String> {
+    if !has_role(ctx, &ctx.sender(), Role::Admin) {
+        return Err("Invalid permissions".into());
+    }
+    import_housing_island_desc_internal(ctx, records)?;
+    Ok(())
+}
+fn import_housing_island_desc_internal(ctx: &ReducerContext, records: Vec<HousingIslandDesc>) -> Result<(), String> {
+    for id in ctx.db.housing_island_desc().iter().map(|item| item.collectible_id) {
+        ctx.db.housing_island_desc().collectible_id().delete(id);
+    }
+    let len: usize = records.len();
+    log::info!("Will insert {} records of type HousingIslandDesc", len);
+    for record in records {
+        let id = record.collectible_id;
+        if let Err(err) = ctx.db.housing_island_desc().try_insert(record) {
+            return Err(format!("Couldn't insert HousingIslandDesc record with collectible_id {id}. Error message: {err}"));
+        }
+    }
+    log::info!("Inserted {} records of type HousingIslandDesc", len);
+    Ok(())
+}
+
+#[spacetimedb::reducer]
 pub fn import_hexite_exchange_entry_desc(ctx: &ReducerContext, records: Vec<HexiteExchangeEntryDesc>) -> Result<(), String> {
     if !has_role(ctx, &ctx.sender(), Role::Admin) {
         return Err("Invalid permissions".into());
@@ -3571,6 +3619,7 @@ pub fn commit_staged_static_data(ctx: &ReducerContext) -> Result<(), String> {
     import_achievement_desc_internal(ctx, collect_table(ctx.db.staged_achievement_desc()))?;
     import_knowledge_stat_modifier_desc_internal(ctx, collect_table(ctx.db.staged_knowledge_stat_modifier_desc()))?;
     import_interior_instance_desc_internal(ctx, collect_table(ctx.db.staged_interior_instance_desc()))?;
+    import_interior_terrain_desc_internal(ctx, collect_table(ctx.db.staged_interior_terrain_desc()))?;
     import_interior_spawn_desc_internal(ctx, collect_table(ctx.db.staged_interior_spawn_desc()))?;
     import_interior_spawn_random_group_desc_internal(ctx, collect_table(ctx.db.staged_interior_spawn_random_group_desc()))?;
     import_interior_spawn_destroy_trigger_desc_internal(ctx, collect_table(ctx.db.staged_interior_spawn_destroy_trigger_desc()))?;
@@ -3620,6 +3669,7 @@ pub fn commit_staged_static_data(ctx: &ReducerContext) -> Result<(), String> {
     import_floating_platform_desc_internal(ctx, collect_table(ctx.db.staged_floating_platform_desc()))?;
     import_player_action_desc_internal(ctx, collect_table(ctx.db.staged_player_action_desc()))?;
     import_distant_visible_entity_desc_internal(ctx, collect_table(ctx.db.staged_distant_visible_entity_desc()))?;
+    import_housing_island_desc_internal(ctx, collect_table(ctx.db.staged_housing_island_desc()))?;
     import_hexite_exchange_entry_desc_internal(ctx, collect_table(ctx.db.staged_hexite_exchange_entry_desc()))?;
     import_wind_params_desc_internal(ctx, collect_table(ctx.db.staged_wind_params_desc()))?;
     import_building_portal_desc_internal(ctx, collect_table(ctx.db.staged_building_portal_desc()))?;
