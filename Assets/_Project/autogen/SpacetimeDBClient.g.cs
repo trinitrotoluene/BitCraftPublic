@@ -213,6 +213,7 @@ namespace BitCraft.Spacetime
             AddTable(HerdState = new(conn));
             AddTable(HexiteExchangeEntryDesc = new(conn));
             AddTable(HideDeployableTimer = new(conn));
+            AddTable(HousingIslandDesc = new(conn));
             AddTable(IdentityRole = new(conn));
             AddTable(InfrastructureBatchMetrics = new(conn));
             AddTable(InfrastructureBatchTimer = new(conn));
@@ -242,6 +243,7 @@ namespace BitCraft.Spacetime
             AddTable(InteriorSpawnDestroyTriggerDesc = new(conn));
             AddTable(InteriorSpawnRandomGroupDesc = new(conn));
             AddTable(InteriorSpawnedResourceState = new(conn));
+            AddTable(InteriorTerrainDesc = new(conn));
             AddTable(InventoryState = new(conn));
             AddTable(ItemConversionRecipeDesc = new(conn));
             AddTable(ItemConvertStartEvent = new(conn));
@@ -476,6 +478,7 @@ namespace BitCraft.Spacetime
             AddTable(StagedFurnitureEmoteDesc = new(conn));
             AddTable(StagedGateDesc = new(conn));
             AddTable(StagedHexiteExchangeEntryDesc = new(conn));
+            AddTable(StagedHousingIslandDesc = new(conn));
             AddTable(StagedInteriorEnvironmentDesc = new(conn));
             AddTable(StagedInteriorInstanceDesc = new(conn));
             AddTable(StagedInteriorNetworkDesc = new(conn));
@@ -484,6 +487,7 @@ namespace BitCraft.Spacetime
             AddTable(StagedInteriorSpawnDesc = new(conn));
             AddTable(StagedInteriorSpawnDestroyTriggerDesc = new(conn));
             AddTable(StagedInteriorSpawnRandomGroupDesc = new(conn));
+            AddTable(StagedInteriorTerrainDesc = new(conn));
             AddTable(StagedItemConversionRecipeDesc = new(conn));
             AddTable(StagedItemDesc = new(conn));
             AddTable(StagedItemListDesc = new(conn));
@@ -1249,6 +1253,7 @@ namespace BitCraft.Spacetime
             new QueryBuilder().From.HerdState().ToSql(),
             new QueryBuilder().From.HexiteExchangeEntryDesc().ToSql(),
             new QueryBuilder().From.HideDeployableTimer().ToSql(),
+            new QueryBuilder().From.HousingIslandDesc().ToSql(),
             new QueryBuilder().From.IdentityRole().ToSql(),
             new QueryBuilder().From.InfrastructureBatchMetrics().ToSql(),
             new QueryBuilder().From.InfrastructureBatchTimer().ToSql(),
@@ -1278,6 +1283,7 @@ namespace BitCraft.Spacetime
             new QueryBuilder().From.InteriorSpawnDestroyTriggerDesc().ToSql(),
             new QueryBuilder().From.InteriorSpawnRandomGroupDesc().ToSql(),
             new QueryBuilder().From.InteriorSpawnedResourceState().ToSql(),
+            new QueryBuilder().From.InteriorTerrainDesc().ToSql(),
             new QueryBuilder().From.InventoryState().ToSql(),
             new QueryBuilder().From.ItemConversionRecipeDesc().ToSql(),
             new QueryBuilder().From.ItemConvertStartEvent().ToSql(),
@@ -1512,6 +1518,7 @@ namespace BitCraft.Spacetime
             new QueryBuilder().From.StagedFurnitureEmoteDesc().ToSql(),
             new QueryBuilder().From.StagedGateDesc().ToSql(),
             new QueryBuilder().From.StagedHexiteExchangeEntryDesc().ToSql(),
+            new QueryBuilder().From.StagedHousingIslandDesc().ToSql(),
             new QueryBuilder().From.StagedInteriorEnvironmentDesc().ToSql(),
             new QueryBuilder().From.StagedInteriorInstanceDesc().ToSql(),
             new QueryBuilder().From.StagedInteriorNetworkDesc().ToSql(),
@@ -1520,6 +1527,7 @@ namespace BitCraft.Spacetime
             new QueryBuilder().From.StagedInteriorSpawnDesc().ToSql(),
             new QueryBuilder().From.StagedInteriorSpawnDestroyTriggerDesc().ToSql(),
             new QueryBuilder().From.StagedInteriorSpawnRandomGroupDesc().ToSql(),
+            new QueryBuilder().From.StagedInteriorTerrainDesc().ToSql(),
             new QueryBuilder().From.StagedItemConversionRecipeDesc().ToSql(),
             new QueryBuilder().From.StagedItemDesc().ToSql(),
             new QueryBuilder().From.StagedItemListDesc().ToSql(),
@@ -1809,6 +1817,7 @@ namespace BitCraft.Spacetime
         public global::SpacetimeDB.Table<HerdState, HerdStateCols, HerdStateIxCols> HerdState() => new("herd_state", new HerdStateCols("herd_state"), new HerdStateIxCols("herd_state"));
         public global::SpacetimeDB.Table<HexiteExchangeEntryDesc, HexiteExchangeEntryDescCols, HexiteExchangeEntryDescIxCols> HexiteExchangeEntryDesc() => new("hexite_exchange_entry_desc", new HexiteExchangeEntryDescCols("hexite_exchange_entry_desc"), new HexiteExchangeEntryDescIxCols("hexite_exchange_entry_desc"));
         public global::SpacetimeDB.Table<HideDeployableTimer, HideDeployableTimerCols, HideDeployableTimerIxCols> HideDeployableTimer() => new("hide_deployable_timer", new HideDeployableTimerCols("hide_deployable_timer"), new HideDeployableTimerIxCols("hide_deployable_timer"));
+        public global::SpacetimeDB.Table<HousingIslandDesc, HousingIslandDescCols, HousingIslandDescIxCols> HousingIslandDesc() => new("housing_island_desc", new HousingIslandDescCols("housing_island_desc"), new HousingIslandDescIxCols("housing_island_desc"));
         public global::SpacetimeDB.Table<IdentityRole, IdentityRoleCols, IdentityRoleIxCols> IdentityRole() => new("identity_role", new IdentityRoleCols("identity_role"), new IdentityRoleIxCols("identity_role"));
         public global::SpacetimeDB.Table<InfrastructureBatchMetrics, InfrastructureBatchMetricsCols, InfrastructureBatchMetricsIxCols> InfrastructureBatchMetrics() => new("infrastructure_batch_metrics", new InfrastructureBatchMetricsCols("infrastructure_batch_metrics"), new InfrastructureBatchMetricsIxCols("infrastructure_batch_metrics"));
         public global::SpacetimeDB.Table<InfrastructureBatchTimer, InfrastructureBatchTimerCols, InfrastructureBatchTimerIxCols> InfrastructureBatchTimer() => new("infrastructure_batch_timer", new InfrastructureBatchTimerCols("infrastructure_batch_timer"), new InfrastructureBatchTimerIxCols("infrastructure_batch_timer"));
@@ -1838,6 +1847,7 @@ namespace BitCraft.Spacetime
         public global::SpacetimeDB.Table<InteriorSpawnDestroyTriggerDesc, InteriorSpawnDestroyTriggerDescCols, InteriorSpawnDestroyTriggerDescIxCols> InteriorSpawnDestroyTriggerDesc() => new("interior_spawn_destroy_trigger_desc", new InteriorSpawnDestroyTriggerDescCols("interior_spawn_destroy_trigger_desc"), new InteriorSpawnDestroyTriggerDescIxCols("interior_spawn_destroy_trigger_desc"));
         public global::SpacetimeDB.Table<InteriorSpawnRandomGroupDesc, InteriorSpawnRandomGroupDescCols, InteriorSpawnRandomGroupDescIxCols> InteriorSpawnRandomGroupDesc() => new("interior_spawn_random_group_desc", new InteriorSpawnRandomGroupDescCols("interior_spawn_random_group_desc"), new InteriorSpawnRandomGroupDescIxCols("interior_spawn_random_group_desc"));
         public global::SpacetimeDB.Table<InteriorSpawnedResourceState, InteriorSpawnedResourceStateCols, InteriorSpawnedResourceStateIxCols> InteriorSpawnedResourceState() => new("interior_spawned_resource_state", new InteriorSpawnedResourceStateCols("interior_spawned_resource_state"), new InteriorSpawnedResourceStateIxCols("interior_spawned_resource_state"));
+        public global::SpacetimeDB.Table<InteriorTerrainDesc, InteriorTerrainDescCols, InteriorTerrainDescIxCols> InteriorTerrainDesc() => new("interior_terrain_desc", new InteriorTerrainDescCols("interior_terrain_desc"), new InteriorTerrainDescIxCols("interior_terrain_desc"));
         public global::SpacetimeDB.Table<InventoryState, InventoryStateCols, InventoryStateIxCols> InventoryState() => new("inventory_state", new InventoryStateCols("inventory_state"), new InventoryStateIxCols("inventory_state"));
         public global::SpacetimeDB.Table<ItemConversionRecipeDesc, ItemConversionRecipeDescCols, ItemConversionRecipeDescIxCols> ItemConversionRecipeDesc() => new("item_conversion_recipe_desc", new ItemConversionRecipeDescCols("item_conversion_recipe_desc"), new ItemConversionRecipeDescIxCols("item_conversion_recipe_desc"));
         public global::SpacetimeDB.Table<ItemConvertStartEvent, ItemConvertStartEventCols, ItemConvertStartEventIxCols> ItemConvertStartEvent() => new("item_convert_start_event", new ItemConvertStartEventCols("item_convert_start_event"), new ItemConvertStartEventIxCols("item_convert_start_event"));
@@ -2072,6 +2082,7 @@ namespace BitCraft.Spacetime
         public global::SpacetimeDB.Table<FurnitureEmoteDesc, StagedFurnitureEmoteDescCols, StagedFurnitureEmoteDescIxCols> StagedFurnitureEmoteDesc() => new("staged_furniture_emote_desc", new StagedFurnitureEmoteDescCols("staged_furniture_emote_desc"), new StagedFurnitureEmoteDescIxCols("staged_furniture_emote_desc"));
         public global::SpacetimeDB.Table<GateDesc, StagedGateDescCols, StagedGateDescIxCols> StagedGateDesc() => new("staged_gate_desc", new StagedGateDescCols("staged_gate_desc"), new StagedGateDescIxCols("staged_gate_desc"));
         public global::SpacetimeDB.Table<HexiteExchangeEntryDesc, StagedHexiteExchangeEntryDescCols, StagedHexiteExchangeEntryDescIxCols> StagedHexiteExchangeEntryDesc() => new("staged_hexite_exchange_entry_desc", new StagedHexiteExchangeEntryDescCols("staged_hexite_exchange_entry_desc"), new StagedHexiteExchangeEntryDescIxCols("staged_hexite_exchange_entry_desc"));
+        public global::SpacetimeDB.Table<HousingIslandDesc, StagedHousingIslandDescCols, StagedHousingIslandDescIxCols> StagedHousingIslandDesc() => new("staged_housing_island_desc", new StagedHousingIslandDescCols("staged_housing_island_desc"), new StagedHousingIslandDescIxCols("staged_housing_island_desc"));
         public global::SpacetimeDB.Table<InteriorEnvironmentDesc, StagedInteriorEnvironmentDescCols, StagedInteriorEnvironmentDescIxCols> StagedInteriorEnvironmentDesc() => new("staged_interior_environment_desc", new StagedInteriorEnvironmentDescCols("staged_interior_environment_desc"), new StagedInteriorEnvironmentDescIxCols("staged_interior_environment_desc"));
         public global::SpacetimeDB.Table<InteriorInstanceDesc, StagedInteriorInstanceDescCols, StagedInteriorInstanceDescIxCols> StagedInteriorInstanceDesc() => new("staged_interior_instance_desc", new StagedInteriorInstanceDescCols("staged_interior_instance_desc"), new StagedInteriorInstanceDescIxCols("staged_interior_instance_desc"));
         public global::SpacetimeDB.Table<InteriorNetworkDesc, StagedInteriorNetworkDescCols, StagedInteriorNetworkDescIxCols> StagedInteriorNetworkDesc() => new("staged_interior_network_desc", new StagedInteriorNetworkDescCols("staged_interior_network_desc"), new StagedInteriorNetworkDescIxCols("staged_interior_network_desc"));
@@ -2080,6 +2091,7 @@ namespace BitCraft.Spacetime
         public global::SpacetimeDB.Table<InteriorSpawnDesc, StagedInteriorSpawnDescCols, StagedInteriorSpawnDescIxCols> StagedInteriorSpawnDesc() => new("staged_interior_spawn_desc", new StagedInteriorSpawnDescCols("staged_interior_spawn_desc"), new StagedInteriorSpawnDescIxCols("staged_interior_spawn_desc"));
         public global::SpacetimeDB.Table<InteriorSpawnDestroyTriggerDesc, StagedInteriorSpawnDestroyTriggerDescCols, StagedInteriorSpawnDestroyTriggerDescIxCols> StagedInteriorSpawnDestroyTriggerDesc() => new("staged_interior_spawn_destroy_trigger_desc", new StagedInteriorSpawnDestroyTriggerDescCols("staged_interior_spawn_destroy_trigger_desc"), new StagedInteriorSpawnDestroyTriggerDescIxCols("staged_interior_spawn_destroy_trigger_desc"));
         public global::SpacetimeDB.Table<InteriorSpawnRandomGroupDesc, StagedInteriorSpawnRandomGroupDescCols, StagedInteriorSpawnRandomGroupDescIxCols> StagedInteriorSpawnRandomGroupDesc() => new("staged_interior_spawn_random_group_desc", new StagedInteriorSpawnRandomGroupDescCols("staged_interior_spawn_random_group_desc"), new StagedInteriorSpawnRandomGroupDescIxCols("staged_interior_spawn_random_group_desc"));
+        public global::SpacetimeDB.Table<InteriorTerrainDesc, StagedInteriorTerrainDescCols, StagedInteriorTerrainDescIxCols> StagedInteriorTerrainDesc() => new("staged_interior_terrain_desc", new StagedInteriorTerrainDescCols("staged_interior_terrain_desc"), new StagedInteriorTerrainDescIxCols("staged_interior_terrain_desc"));
         public global::SpacetimeDB.Table<ItemConversionRecipeDesc, StagedItemConversionRecipeDescCols, StagedItemConversionRecipeDescIxCols> StagedItemConversionRecipeDesc() => new("staged_item_conversion_recipe_desc", new StagedItemConversionRecipeDescCols("staged_item_conversion_recipe_desc"), new StagedItemConversionRecipeDescIxCols("staged_item_conversion_recipe_desc"));
         public global::SpacetimeDB.Table<ItemDesc, StagedItemDescCols, StagedItemDescIxCols> StagedItemDesc() => new("staged_item_desc", new StagedItemDescCols("staged_item_desc"), new StagedItemDescIxCols("staged_item_desc"));
         public global::SpacetimeDB.Table<ItemListDesc, StagedItemListDescCols, StagedItemListDescIxCols> StagedItemListDesc() => new("staged_item_list_desc", new StagedItemListDescCols("staged_item_list_desc"), new StagedItemListDescIxCols("staged_item_list_desc"));
@@ -2630,6 +2642,7 @@ namespace BitCraft.Spacetime
                 Reducer.ImportHealthState args => Reducers.InvokeImportHealthState(eventContext, args),
                 Reducer.ImportHerdCache args => Reducers.InvokeImportHerdCache(eventContext, args),
                 Reducer.ImportHexiteExchangeEntryDesc args => Reducers.InvokeImportHexiteExchangeEntryDesc(eventContext, args),
+                Reducer.ImportHousingIslandDesc args => Reducers.InvokeImportHousingIslandDesc(eventContext, args),
                 Reducer.ImportIdentityRole args => Reducers.InvokeImportIdentityRole(eventContext, args),
                 Reducer.ImportInteriorCollapseTriggerState args => Reducers.InvokeImportInteriorCollapseTriggerState(eventContext, args),
                 Reducer.ImportInteriorEnvironmentDesc args => Reducers.InvokeImportInteriorEnvironmentDesc(eventContext, args),
@@ -2640,6 +2653,7 @@ namespace BitCraft.Spacetime
                 Reducer.ImportInteriorSpawnDesc args => Reducers.InvokeImportInteriorSpawnDesc(eventContext, args),
                 Reducer.ImportInteriorSpawnDestroyTriggerDesc args => Reducers.InvokeImportInteriorSpawnDestroyTriggerDesc(eventContext, args),
                 Reducer.ImportInteriorSpawnRandomGroupDesc args => Reducers.InvokeImportInteriorSpawnRandomGroupDesc(eventContext, args),
+                Reducer.ImportInteriorTerrainDesc args => Reducers.InvokeImportInteriorTerrainDesc(eventContext, args),
                 Reducer.ImportInventoryState args => Reducers.InvokeImportInventoryState(eventContext, args),
                 Reducer.ImportItemConversionRecipeDesc args => Reducers.InvokeImportItemConversionRecipeDesc(eventContext, args),
                 Reducer.ImportItemDesc args => Reducers.InvokeImportItemDesc(eventContext, args),
@@ -2951,6 +2965,7 @@ namespace BitCraft.Spacetime
                 Reducer.StageFurnitureEmoteDesc args => Reducers.InvokeStageFurnitureEmoteDesc(eventContext, args),
                 Reducer.StageGateDesc args => Reducers.InvokeStageGateDesc(eventContext, args),
                 Reducer.StageHexiteExchangeEntryDesc args => Reducers.InvokeStageHexiteExchangeEntryDesc(eventContext, args),
+                Reducer.StageHousingIslandDesc args => Reducers.InvokeStageHousingIslandDesc(eventContext, args),
                 Reducer.StageInteriorEnvironmentDesc args => Reducers.InvokeStageInteriorEnvironmentDesc(eventContext, args),
                 Reducer.StageInteriorInstanceDesc args => Reducers.InvokeStageInteriorInstanceDesc(eventContext, args),
                 Reducer.StageInteriorNetworkDesc args => Reducers.InvokeStageInteriorNetworkDesc(eventContext, args),
@@ -2959,6 +2974,7 @@ namespace BitCraft.Spacetime
                 Reducer.StageInteriorSpawnDesc args => Reducers.InvokeStageInteriorSpawnDesc(eventContext, args),
                 Reducer.StageInteriorSpawnDestroyTriggerDesc args => Reducers.InvokeStageInteriorSpawnDestroyTriggerDesc(eventContext, args),
                 Reducer.StageInteriorSpawnRandomGroupDesc args => Reducers.InvokeStageInteriorSpawnRandomGroupDesc(eventContext, args),
+                Reducer.StageInteriorTerrainDesc args => Reducers.InvokeStageInteriorTerrainDesc(eventContext, args),
                 Reducer.StageItemConversionRecipeDesc args => Reducers.InvokeStageItemConversionRecipeDesc(eventContext, args),
                 Reducer.StageItemDesc args => Reducers.InvokeStageItemDesc(eventContext, args),
                 Reducer.StageItemListDesc args => Reducers.InvokeStageItemListDesc(eventContext, args),

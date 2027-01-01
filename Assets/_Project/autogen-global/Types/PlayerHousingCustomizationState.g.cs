@@ -20,16 +20,20 @@ namespace BitCraft.Global
         public int WallCollectibleId;
         [DataMember(Name = "floor_collectible_id")]
         public int FloorCollectibleId;
+        [DataMember(Name = "island_collectible_id")]
+        public int IslandCollectibleId;
 
         public PlayerHousingCustomizationState(
             ulong EntityId,
             int WallCollectibleId,
-            int FloorCollectibleId
+            int FloorCollectibleId,
+            int IslandCollectibleId
         )
         {
             this.EntityId = EntityId;
             this.WallCollectibleId = WallCollectibleId;
             this.FloorCollectibleId = FloorCollectibleId;
+            this.IslandCollectibleId = IslandCollectibleId;
         }
 
         public PlayerHousingCustomizationState()

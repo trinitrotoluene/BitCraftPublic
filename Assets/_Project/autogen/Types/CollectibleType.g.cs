@@ -37,5 +37,6 @@ namespace BitCraft.Spacetime
         DeployableAppearanceOverride,
         FaceAccessory,
         FacialHair,
+        HousingIsland,
     }
 }

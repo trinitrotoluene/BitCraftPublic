@@ -56,6 +56,7 @@ namespace BitCraft.Global
         public global::SpacetimeDB.Col<InteriorInstanceDesc, float> MinAngle { get; }
         public global::SpacetimeDB.Col<InteriorInstanceDesc, float> MaxAngle { get; }
         public global::SpacetimeDB.Col<InteriorInstanceDesc, int> IntertiorEnvironmentId { get; }
+        public global::SpacetimeDB.Col<InteriorInstanceDesc, int> InteriorTerrainId { get; }
 
         public InteriorInstanceDescCols(string tableName)
         {
@@ -75,6 +76,7 @@ namespace BitCraft.Global
             MinAngle = new global::SpacetimeDB.Col<InteriorInstanceDesc, float>(tableName, "min_angle");
             MaxAngle = new global::SpacetimeDB.Col<InteriorInstanceDesc, float>(tableName, "max_angle");
             IntertiorEnvironmentId = new global::SpacetimeDB.Col<InteriorInstanceDesc, int>(tableName, "intertior_environment_id");
+            InteriorTerrainId = new global::SpacetimeDB.Col<InteriorInstanceDesc, int>(tableName, "interior_terrain_id");
         }
     }
 
