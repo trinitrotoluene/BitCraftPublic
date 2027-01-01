@@ -23,11 +23,9 @@ pub fn convert_collectible_to_deed(ctx: &ReducerContext, request: PlayerConvertC
         return Err("Invalid vault index".into());
     }
 
+    let selected_collectible = &vault.collectibles[request.vault_index as usize];
     let collectible_desc: CollectibleDesc = unwrap_or_err!(
-        ctx.db
-            .collectible_desc()
-            .id()
-            .find(vault.collectibles[request.vault_index as usize].id),
+        ctx.db.collectible_desc().id().find(selected_collectible.id),
         "Invalid collectible id"
     );
 
@@ -40,7 +38,15 @@ pub fn convert_collectible_to_deed(ctx: &ReducerContext, request: PlayerConvertC
     }
 
     let is_premium_item = collectible_desc.collectible_type == CollectibleType::PremiumItem;
-    let vault_count = vault.collectibles[request.vault_index as usize].count;
+    let vault_count = selected_collectible.count;
+    let is_housing_item = matches!(
+        collectible_desc.collectible_type,
+        CollectibleType::HousingWalls | CollectibleType::HousingFloor
+    );
+    if is_housing_item && selected_collectible.activated && vault_count <= 1 {
+        return Err("Cannot convert a housing item that is deployed".into());
+    }
+
     let deed_id = collectible_desc.item_deed_id;
     let withdrawal_count = if is_premium_item {
         let deed_desc = unwrap_or_err!(ctx.db.item_desc().id().find(deed_id), "Invalid deed item id");
