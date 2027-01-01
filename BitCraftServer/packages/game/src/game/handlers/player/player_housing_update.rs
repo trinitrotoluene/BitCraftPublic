@@ -2,7 +2,7 @@ use bitcraft_macro::feature_gate;
 use std::collections::HashMap;
 
 use bitcraft_macro::shared_table_reducer;
-use spacetimedb::{log, ReducerContext};
+use spacetimedb::{log, ReducerContext, Table};
 
 use crate::{
     game::{
@@ -11,7 +11,7 @@ use crate::{
         handlers::player::player_housing_change_entrance,
         reducer_helpers::interior_helpers,
     },
-    messages::{action_request::ServerTeleportReason, components::*},
+    messages::{action_request::ServerTeleportReason, components::*, generic::world_region_state},
 };
 
 #[shared_table_reducer]
@@ -39,7 +39,14 @@ pub fn player_housing_update_impl(ctx: &ReducerContext, building_entity_id: u64)
     }
 
     if let Some(mut player_housing) = ctx.db.player_housing_state().entity_id().find(actor_id) {
-        if player_housing.rank != highest_rank {
+        if player_housing.entrance_building_entity_id == 0 {
+            //Player was evicted. A new rank is applied the next time the owner enters the house.
+            return player_housing_change_entrance::reduce(ctx, building_entity_id, -1);
+        }
+
+        // The interior of an off-region house does not exist in this region, so it can't be rebuilt here
+        let region = ctx.db.world_region_state().iter().next().unwrap();
+        if player_housing.rank != highest_rank && player_housing.region_index == region.region_index {
             player_housing.expel_players_and_entities(ctx, ServerTeleportReason::PlayerHousingUnderMaintenance);
 
             let previous_network_id = player_housing.network_entity_id;
@@ -82,9 +89,6 @@ pub fn player_housing_update_impl(ctx: &ReducerContext, building_entity_id: u64)
                 player_housing,
                 crate::inter_module::InterModuleDestination::GlobalAndAllOtherRegions,
             );
-        } else if player_housing.entrance_building_entity_id == 0 {
-            //Player was evicted
-            return player_housing_change_entrance::reduce(ctx, building_entity_id, -1);
         }
     } else {
         PlayerHousingState::create_housing(ctx, actor_id, highest_rank, template_building_id, &building, outside_dimension)?;
