@@ -35,9 +35,9 @@ namespace BitCraft.UI.Randy
                             continue;
                         }
                     }
-                    if ((BuildingHUD.Tabs)i == BuildingHUD.Tabs.Paving)
+                    if ((BuildingHUD.Tabs)i is BuildingHUD.Tabs.Paving or BuildingHUD.Tabs.PillarShaping)
                     {
-                        // Only show paving on Overworld
+                        // Only show paving and pillar shaping on Overworld
                         if (Player.Local.Dimension != Dimensions.OVERWORLD)
                         {
                             continue;

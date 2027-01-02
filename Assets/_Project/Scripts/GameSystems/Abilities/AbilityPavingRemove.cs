@@ -26,6 +26,11 @@ public class AbilityPavingRemove : AbilityBase
             return false;
         }
 
+        if (Player.Local.Dimension != Dimensions.OVERWORLD)
+        {
+            return false;
+        }
+
         if (!PavedTileState.HasElementAtLocation(Target.ParentSmallTile))
         {
             // No paving there

@@ -505,7 +505,7 @@ namespace BitCraft
 
             if (footprintType != FootprintType.Perimeter)
             {
-                if (coord.Dimension != Dimensions.OVERWORLD && (!Dimensions.IsInBounds(coord) || !WorldPathFinder.IsInteriorTileWalkable(coord)))
+                if (coord.Dimension != Dimensions.OVERWORLD && (!Dimensions.IsInBounds(coord) || !WorldPathFinder.IsInteriorTileBuildable(coord)))
                 {
                     return "Can't build outside interior";
                 }

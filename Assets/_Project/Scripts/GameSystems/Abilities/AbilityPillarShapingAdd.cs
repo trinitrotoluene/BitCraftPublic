@@ -38,6 +38,12 @@ public class AbilityPillarShapingAdd : AbilityBase
                 return false;
             }
 
+            if (Player.Local.Dimension != Dimensions.OVERWORLD)
+            {
+                errorMessage = "Can only be built in Overworld";
+                return false;
+            }
+
             if (Player.Local.InCombat)
             {
                 errorMessage = "Cannot add pillar decoration when fighting";
