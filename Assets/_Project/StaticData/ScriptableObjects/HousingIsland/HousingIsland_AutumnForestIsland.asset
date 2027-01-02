@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4eaad9b0ecb79cf95cc258bcd67d9e2c, type: 3}
+  m_Name: HousingIsland_AutumnForestIsland
+  m_EditorClassIdentifier: 
+  id: 1149758249
+  collectible: {fileID: 11400000, guid: b6406a642d845ed29466cd07ade88d5c, type: 2}
+  biome: {fileID: 11400000, guid: bd692710f7f54c846a0a26e11a507c58, type: 2}
+  environment: {fileID: 11400000, guid: cd4a3bf9221a3a38e2b60571917639de, type: 2}
+  resourceClump: {fileID: 11400000, guid: ab42ee0b5c2e2b0d5cccb285ff817ddc, type: 2}
