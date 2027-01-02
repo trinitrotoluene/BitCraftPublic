@@ -21452,6 +21452,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6506d1d4b576e653514730d9fb419040
+    m_Address: Sprites/GeneratedIcons/Other/Collectible/DesertIsland
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 650f537714c58f348bff733fd80f52f8
     m_Address: Sprites/UI/EntityContainers/Fills/Fill_SQ_Tier1
     m_ReadOnly: 0
@@ -42029,6 +42034,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cb22ff68c2db41f4d874d05490bdcc8b
     m_Address: Sprites/GeneratedIcons/Other/Cosmetics/Mask/MaskBug
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cb251f8b6722fc2709c0085c79a60e7b
+    m_Address: Sprites/GeneratedIcons/Other/Collectible/SnowyPeaksIsland
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

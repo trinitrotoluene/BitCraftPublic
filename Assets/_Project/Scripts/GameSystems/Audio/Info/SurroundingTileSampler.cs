@@ -233,7 +233,13 @@ namespace BitCraft.Audio
             (Biome biome, TileType material) output = new();
 
             var terrainChunk = TerrainChunks.GetTerrainChunk(tile.ParentLargeTile);
-            if (terrainChunk == null)
+            var terrainBuilder = HexTerrain.Instance != null ? HexTerrain.Instance.PlayModeHexTileTerrainBuilder : null;
+            var islandBiome = terrainBuilder?.GetIslandBiome(tile.ParentLargeTile);
+            if (islandBiome.HasValue)
+            {
+                output.biome = islandBiome.Value;
+            }
+            else if (terrainChunk == null)
             {
                 output.biome = Biome.Dev;
                 output.material = TileType.Unsupported;

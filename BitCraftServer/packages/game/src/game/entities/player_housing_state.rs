@@ -3,7 +3,9 @@ use std::collections::HashSet;
 use spacetimedb::{log, ReducerContext, Table};
 
 use crate::{
+    agents::resources_regen,
     game::{
+        coordinates::HexDirection,
         discovery::Discovery,
         game_state::{self, game_state_filters},
         handlers::{
@@ -11,6 +13,7 @@ use crate::{
             server::server_teleport_player::{teleport_player_timer, TeleportPlayerTimer},
         },
         reducer_helpers::interior_helpers,
+        terrain_chunk::TerrainChunkCache,
     },
     messages::{
         action_request::ServerTeleportReason,
@@ -18,8 +21,8 @@ use crate::{
         game_util::ItemType,
         generic::world_region_state,
         static_data::{
-            building_desc, building_spawn_desc, interior_spawn_desc, player_housing_desc, BuildingCategory, BuildingFunction,
-            BuildingSpawnType, InteriorSpawnType,
+            building_desc, building_spawn_desc, housing_island_desc, interior_instance_desc, interior_spawn_desc, player_housing_desc,
+            resource_clump_desc, resource_desc, BuildingCategory, BuildingFunction, BuildingSpawnType, InteriorSpawnType,
         },
     },
     unwrap_or_err,
@@ -100,6 +103,7 @@ impl PlayerHousingState {
     }
 
     pub fn is_dimension_network_empty(ctx: &ReducerContext, network_entity_id: u64) -> bool {
+        let island_node_types = Self::island_node_types(ctx);
         for dimension_description in ctx
             .db
             .dimension_description_state()
@@ -112,6 +116,7 @@ impl PlayerHousingState {
                     //Item piles are deleted
                     && ctx.db.dropped_inventory_state().entity_id().find(location.entity_id).is_none()
                     && !Self::is_spawned_by_interior(ctx, location.entity_id, dimension_description.interior_instance_id)
+                    && !Self::is_island_node(ctx, location.entity_id, &island_node_types)
                 {
                     // found a location with no portal associated to it, therefore the housing is not empty
                     // EDIT: There is a bug where orphaned locations can remain behind. For now, we will prevent the move if we find:
@@ -175,6 +180,100 @@ impl PlayerHousingState {
                 });
         }
         false
+    }
+
+    /// All resource types that the island themes use for their nodes. They occur nowhere else.
+    fn island_node_types(ctx: &ReducerContext) -> HashSet<i32> {
+        ctx.db
+            .housing_island_desc()
+            .iter()
+            .filter_map(|island| ctx.db.resource_clump_desc().id().find(island.resource_clump_id))
+            .flat_map(|clump| clump.resource_id)
+            .collect()
+    }
+
+    fn is_island_node(ctx: &ReducerContext, entity_id: u64, island_node_types: &HashSet<i32>) -> bool {
+        ctx.db
+            .resource_state()
+            .entity_id()
+            .find(entity_id)
+            .is_some_and(|resource| island_node_types.contains(&resource.resource_id))
+    }
+
+    /// Deletes the island nodes of a house, then spawns those of its selected theme if the interior has terrain.
+    /// A node that does not fit on its tiles is skipped.
+    pub fn replace_island_nodes(ctx: &ReducerContext, housing_entity_id: u64) {
+        let player_housing = ctx.db.player_housing_state().entity_id().find(housing_entity_id).unwrap();
+        let island_collectible_id = ctx
+            .db
+            .player_housing_customization_state()
+            .entity_id()
+            .find(housing_entity_id)
+            .map_or(0, |customization| customization.island_collectible_id);
+        let clump = ctx
+            .db
+            .housing_island_desc()
+            .collectible_id()
+            .find(island_collectible_id)
+            .and_then(|island| ctx.db.resource_clump_desc().id().find(island.resource_clump_id));
+        let island_node_types = Self::island_node_types(ctx);
+
+        for dimension_description in ctx
+            .db
+            .dimension_description_state()
+            .dimension_network_entity_id()
+            .filter(player_housing.network_entity_id)
+        {
+            let dimension = dimension_description.dimension_id;
+            let nodes: Vec<u64> = ctx
+                .db
+                .location_state()
+                .dimension_filter(dimension)
+                .map(|location| location.entity_id)
+                .filter(|entity_id| Self::is_island_node(ctx, *entity_id, &island_node_types))
+                .collect();
+            for node in nodes {
+                ctx.db.resource_state().entity_id().find(node).unwrap().despawn_self(ctx);
+            }
+
+            let interior_instance = ctx
+                .db
+                .interior_instance_desc()
+                .id()
+                .find(dimension_description.interior_instance_id)
+                .unwrap();
+            if interior_instance.interior_terrain_id == 0 {
+                continue;
+            }
+            let Some(clump) = &clump else {
+                continue;
+            };
+
+            let origin = OffsetCoordinatesSmall { x: 0, z: 0, dimension };
+            let mut terrain_cache = TerrainChunkCache::empty();
+            for (resource_id, coordinates, direction) in
+                interior_helpers::resource_clump_placements(ctx, clump, origin, HexDirection::NE as i32)
+            {
+                let resource_desc = ctx.db.resource_desc().id().find(resource_id).unwrap();
+                // ResourceState::spawn would delete resources of the player that are in the way
+                if resources_regen::is_valid_single_resource_spawn(ctx, &mut terrain_cache, &resource_desc, coordinates, direction) {
+                    ResourceState::spawn(
+                        ctx,
+                        None,
+                        resource_id,
+                        coordinates,
+                        direction,
+                        resource_desc.max_health,
+                        false,
+                        false,
+                    )
+                    .unwrap();
+                } else {
+                    let OffsetCoordinatesSmall { x, z, .. } = coordinates.into();
+                    log::warn!("Island node {resource_id} does not fit at small tile ({x}, {z}) in dimension {dimension}");
+                }
+            }
+        }
     }
 
     pub fn get_all_player_housing_inventories(ctx: &ReducerContext, network_entity_id: u64) -> Vec<InventoryState> {

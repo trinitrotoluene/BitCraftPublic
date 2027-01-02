@@ -113,6 +113,7 @@ pub fn reduce(ctx: &ReducerContext, actor_id: u64, vault_index: i32, activated: 
 
             if collectible_desc.collectible_type == CollectibleType::HousingFloor
                 || collectible_desc.collectible_type == CollectibleType::HousingWalls
+                || collectible_desc.collectible_type == CollectibleType::HousingIsland
             {
                 let dimension = game_state_filters::coordinates_any(ctx, actor_id).dimension;
                 if let Some(current_housing) = PlayerHousingState::from_dimension(ctx, dimension) {
@@ -123,15 +124,26 @@ pub fn reduce(ctx: &ReducerContext, actor_id: u64, vault_index: i32, activated: 
                     return Err("You must be inside your house to activate or deactivate housing collectibles".into());
                 }
                 let mut housing_customization = ctx.db.player_housing_customization_state().entity_id().find(actor_id).unwrap();
+                let previous_island_id = housing_customization.island_collectible_id;
                 if collectible_desc.collectible_type == CollectibleType::HousingFloor {
                     housing_customization.floor_collectible_id = if activated { col.id } else { 0 };
+                } else if collectible_desc.collectible_type == CollectibleType::HousingIsland {
+                    if activated {
+                        housing_customization.island_collectible_id = col.id;
+                    } else if previous_island_id == col.id {
+                        housing_customization.island_collectible_id = 0;
+                    }
                 } else {
                     housing_customization.wall_collectible_id = if activated { col.id } else { 0 };
                 }
+                let island_changed = housing_customization.island_collectible_id != previous_island_id;
                 ctx.db
                     .player_housing_customization_state()
                     .entity_id()
                     .update(housing_customization);
+                if island_changed {
+                    PlayerHousingState::replace_island_nodes(ctx, actor_id);
+                }
             }
 
             if activated {

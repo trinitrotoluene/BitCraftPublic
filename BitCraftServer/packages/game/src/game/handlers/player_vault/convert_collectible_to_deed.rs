@@ -41,7 +41,7 @@ pub fn convert_collectible_to_deed(ctx: &ReducerContext, request: PlayerConvertC
     let vault_count = selected_collectible.count;
     let is_housing_item = matches!(
         collectible_desc.collectible_type,
-        CollectibleType::HousingWalls | CollectibleType::HousingFloor
+        CollectibleType::HousingWalls | CollectibleType::HousingFloor | CollectibleType::HousingIsland
     );
     if is_housing_item && selected_collectible.activated && vault_count <= 1 {
         return Err("Cannot convert a housing item that is deployed".into());

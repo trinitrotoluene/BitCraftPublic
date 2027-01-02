@@ -109,6 +109,12 @@ pub fn handle_destination_result_on_sender(ctx: &ReducerContext, request: Transf
                         Some(c) => c.id,
                         None => 0,
                     };
+                    let island_collectible_id = match vault.collectibles.iter().find(|c| {
+                        c.activated && ctx.db.collectible_desc().id().find(c.id).unwrap().collectible_type == CollectibleType::HousingIsland
+                    }) {
+                        Some(c) => c.id,
+                        None => 0,
+                    };
                     // Re-apply customization
                     ctx.db
                         .player_housing_customization_state()
@@ -117,8 +123,9 @@ pub fn handle_destination_result_on_sender(ctx: &ReducerContext, request: Transf
                             entity_id: actor_id,
                             wall_collectible_id,
                             floor_collectible_id,
-                            island_collectible_id: 0,
+                            island_collectible_id,
                         });
+                    PlayerHousingState::replace_island_nodes(ctx, actor_id);
                 }
             };
         }

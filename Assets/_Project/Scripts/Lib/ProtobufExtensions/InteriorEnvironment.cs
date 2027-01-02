@@ -87,6 +87,8 @@ namespace BitCraft.Spacetime
             RenderSettings.fogColor = DefaultFogColor;
             RenderSettings.fogMode = DefaultFogMode;
             RenderSettings.fogDensity = DefaultFogDensity;
+
+            DefaultsSaved = false;
         }
     }
 }

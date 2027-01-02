@@ -44,6 +44,13 @@ namespace BitCraft.UI.Randy
                             quantity: collectibleInfo.quantity,
                             locked: collectibleDesc.Locked),
 
+                        CollectibleType.HousingIsland => HousingItemPocket.Create(
+                            index: collectibleInfo.index,
+                            id: collectibleInfo.id,
+                            isActivated: collectibleInfo.isActivated,
+                            quantity: collectibleInfo.quantity,
+                            locked: collectibleDesc.Locked),
+
                         CollectibleType.Emote => AppearancePocket.Create(
                             index: collectibleInfo.index,
                             id: collectibleInfo.id,

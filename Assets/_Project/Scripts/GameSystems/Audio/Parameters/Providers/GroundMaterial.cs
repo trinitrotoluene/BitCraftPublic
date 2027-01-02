@@ -106,7 +106,10 @@ namespace BitCraft.Audio.Params
                 return GroundMaterialType.Water;
 
             UpdateInteriorStatus();
-            if (isIndoors)
+            var terrainBuilder = HexTerrain.Instance != null ? HexTerrain.Instance.PlayModeHexTileTerrainBuilder : null;
+            var islandBiome = terrainBuilder?.GetIslandBiome(largeTile);
+            bool onIslandGround = islandBiome.HasValue && !terrainBuilder.IsInIslandHouse(smallTile);
+            if (isIndoors && !onIslandGround)
                 return interiorGroundMat;
 
             bool pavingEntryExists = PavedTileState.TryGetComponentAtLocation(smallTile, out var pavingKVP);
@@ -117,6 +120,9 @@ namespace BitCraft.Audio.Params
                 if (onPaving)
                     return PavingToGroundMat(tileId);
             }
+
+            if (onIslandGround)
+                return BiomeToGroundMat(islandBiome.Value);
 
             bool onBiome = TerrainChunks.TryGetBiome(largeTile, out var biome);
             if (onBiome)

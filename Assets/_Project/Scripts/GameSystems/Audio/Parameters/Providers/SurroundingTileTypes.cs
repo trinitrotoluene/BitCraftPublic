@@ -31,7 +31,7 @@ namespace BitCraft.Audio.Params
 
         protected override void Update(float dt)
         {
-            bool inBuilding = Dimensions.CurrentDimension.DimensionType == DimensionType.BuildingInterior;
+            bool inBuilding = Dimensions.CurrentDimension.DimensionType == DimensionType.BuildingInterior && !Dimensions.CurrentDimension.HasInteriorTerrain;
             if (inBuilding)
                 return; // When inside a building, we want to keep the tile state exactly where it was so that we can have muffled ambience outside.
 

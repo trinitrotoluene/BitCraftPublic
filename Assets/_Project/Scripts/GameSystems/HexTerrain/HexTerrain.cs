@@ -1118,6 +1118,14 @@ namespace BitCraft
             }
         }
 
+        public void RefreshIslandBiome()
+        {
+            if (_playModeHexTileTerrainBuilder?.RefreshIslandBiome() ?? false)
+            {
+                _hexTerrainData.RefreshSubscribedTerrain();
+            }
+        }
+
         private void FloatingOriginManager_OnOriginShifted(Vector3 offsetDelta)
         {
             MoveLowDetailAndWaterMeshes(_waterMeshRenderer.transform.position + offsetDelta);

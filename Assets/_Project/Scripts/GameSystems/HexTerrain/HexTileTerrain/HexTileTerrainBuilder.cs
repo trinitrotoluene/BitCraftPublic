@@ -1504,6 +1504,44 @@ namespace BitCraft.Tools
             ScheduleGPUInstancerUpdate();
         }
 
+        /// <summary>
+        /// Draws the hex tiles again if the theme of the island is not the one they were drawn with. Returns true if they were drawn again.
+        /// </summary>
+        public bool RefreshIslandBiome()
+        {
+            var islandBiome = PlayerHousingState.CurrentIslandBiome;
+            if (!_hasInteriorTerrain || islandBiome == null || islandBiome == _islandBiome)
+            {
+                return false;
+            }
+
+            _islandBiome = islandBiome;
+            foreach (var largeHexTile in _origin.CoordinatesInRadius(_radius))
+            {
+                DestroyHexTile(largeHexTile);
+                BuildHexTile(largeHexTile);
+            }
+
+            ScheduleGPUInstancerUpdate();
+            return true;
+        }
+
+        /// <summary>
+        /// Biome of a tile with the theme of the island. Null if the tile is not on an island.
+        /// </summary>
+        public Biome? GetIslandBiome(LargeHexTile largeHexTile)
+        {
+            if (!_hasInteriorTerrain || largeHexTile.Dimension != _origin.Dimension)
+            {
+                return null;
+            }
+
+            // Tiles outside of the chunk also count as submerged
+            return TerrainChunks.IsCellSubmerged(largeHexTile) ? Biome.Ocean : _islandBiome;
+        }
+
+        public bool IsInIslandHouse(SmallHexTile smallHexTile) => _interiorTilesWithoutGrass.Contains(smallHexTile);
+
         public void SpawnTopDecorations(LargeHexTile largeHexTile)
         {
             foreach (var smallHexTile in SmallHexTile.CoordinatesInRadius(largeHexTile.CenterTile, 1))
