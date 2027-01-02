@@ -44,6 +44,12 @@ MonoBehaviour:
       type: 0
       item: {fileID: 11400000, guid: e5eaedf2f65e5f745ab4883395c29873, type: 2}
       cargo: {fileID: 0}
+  - chance: 0.0000022
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: ecd5ee52d8bf697ade8a4ed03eba111a, type: 2}
+      cargo: {fileID: 0}
   timeRequirement: 1.6
   staminaRequirement:
     obj: {fileID: 11400000, guid: 2882432ebcd5f1442b2c10bab09492f2, type: 2}

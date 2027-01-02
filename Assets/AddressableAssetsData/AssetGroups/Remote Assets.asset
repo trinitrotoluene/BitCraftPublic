@@ -5007,6 +5007,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 16380e9f46802a7895fe1ff7a33ab3b0
+    m_Address: Sprites/GeneratedIcons/Items/AutumnMapleSugar
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 163a532625463ed49b8e148f85c89c3d
     m_Address: Sprites/GeneratedIcons/Other/Cosmetics/Torso/Torso_ShirtSuspenders_C
     m_ReadOnly: 0
@@ -6632,6 +6637,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1d63b87cedb23717fbb1658cb2f17322
+    m_Address: Sprites/GeneratedIcons/Items/CastawaysMap
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1d640afd0e2baa946a2e29fe38c44dd8
     m_Address: Sprites/Items/AncientFishingLure
     m_ReadOnly: 0
@@ -7704,6 +7714,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 226dc9878853c824ba5eea96d9165174
     m_Address: ScriptableObjects/Customization/Equipment/T6_FilletKnife
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2270c643fa9c11c421d74b6b7d7b15d4
+    m_Address: Sprites/GeneratedIcons/Items/PalmettoOrchid
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -20282,6 +20297,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5f3e27a5fb9931c88ab5a37d59239adb
+    m_Address: Sprites/GeneratedIcons/Items/SapwoodHeart
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5f417d3045bb3324eb18a06cf68baa40
     m_Address: Sprites/UI/EntityContainers/Overlays/ItemCross
     m_ReadOnly: 0
@@ -25139,6 +25159,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 77628a04069dcc345bab95425fee9fd0
     m_Address: ScriptableObjects/Customization/FaceAccessory/FaceAccessory_Monocle2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 776a52372267a6627989a50d232cd83b
+    m_Address: Sprites/GeneratedIcons/Items/ObsidianTear
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -35322,6 +35347,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a8d2c3cf02ded1e350190dd2192fad3d
+    m_Address: Sprites/GeneratedIcons/Items/GardenGeode
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a8da0b67476d44049a67471c030cb81b
     m_Address: Sprites/UI/map-marker-watchtower-marked-color-primary
     m_ReadOnly: 0
@@ -36077,6 +36107,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: accb1baa0cb574d98ab15073d6f59617
+    m_Address: Sprites/GeneratedIcons/Items/CanopyPearl
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: acd0fe6b99393e1439df3569d1f0d3ef
     m_Address: Prefabs/Items/T7_Machete
     m_ReadOnly: 0
@@ -36449,6 +36484,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ae863a83fc8d8b04cbbecdb59e539fd6
     m_Address: Sprites/GeneratedIcons/Other/Torso_Midwinter_1_0
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ae8b3466d33a923b7f072b8eb032b2e6
+    m_Address: Sprites/GeneratedIcons/Items/TundraFossil
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -41967,6 +42007,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: caaf956a8d1ff9b92f5a7037bec4f3a7
+    m_Address: Sprites/GeneratedIcons/Items/WindblownSeed
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cab86274d0877a84f969c89e67ebac33
     m_Address: Prefabs/Items/T1_PyrelitePickaxe_Perf
     m_ReadOnly: 0
@@ -42319,6 +42364,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cbf0a0b9762c3ed48b53607abb89910d
     m_Address: Sprites/GeneratedIcons/Items/Tools/Saw/Rare/AurumiteSaw_Rare
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cbf224b8dac08e461a74e6984d9e47f7
+    m_Address: Sprites/GeneratedIcons/Items/TwistedCypressRoot
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -43382,6 +43432,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d0bad27f9f1044bc486cda15fd013ba0
+    m_Address: Sprites/GeneratedIcons/Items/SweetBaobabFruit
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d0bd9a9b59157414c9f56a2ff756ad24
     m_Address: Sprites/UI/DayNightBackground
     m_ReadOnly: 0
@@ -44434,6 +44489,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d573aac35d866c14b988ea884fc0a581
     m_Address: Sprites/GeneratedIcons/Other/GeneratedIcons/Other/Buildings/DecoLeatherSeriesShelf2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d57adb032b7d83049ad79f5fb2aa2473
+    m_Address: Sprites/GeneratedIcons/Items/PinewoodAmber
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -45529,6 +45589,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: da2ea601f4a89914097691e6a6e7d605
     m_Address: ScriptableObjects/Customization/Equipment/T3_Bow_Uncommon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: da3a556b9ffad77f811c887ecd795daf
+    m_Address: Sprites/GeneratedIcons/Items/EverfrostCrystal
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
