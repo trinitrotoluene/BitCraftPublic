@@ -422,6 +422,15 @@ pub fn inventory_index_for_function(ctx: &ReducerContext, building_id: i32, func
 const INTERIOR_TERRAIN_WALKABLE_RANGE: std::ops::RangeInclusive<i32> = 3..=92;
 
 pub fn is_interior_tile_walkable(ctx: &ReducerContext, coord: SmallHexTile) -> bool {
+    is_interior_tile_open(ctx, coord, true)
+}
+
+// In an interior with terrain, players can walk outside the shape, but not build there
+pub fn is_interior_tile_buildable(ctx: &ReducerContext, coord: SmallHexTile) -> bool {
+    is_interior_tile_open(ctx, coord, false)
+}
+
+fn is_interior_tile_open(ctx: &ReducerContext, coord: SmallHexTile, include_terrain: bool) -> bool {
     if coord.dimension != dimensions::OVERWORLD {
         let dimension_description = ctx.db.dimension_description_state().dimension_id().find(coord.dimension).unwrap();
         let interior = ctx
@@ -440,7 +449,8 @@ pub fn is_interior_tile_walkable(ctx: &ReducerContext, coord: SmallHexTile) -> b
             Some(tile) => tile.footprint_type != FootprintType::Hitbox,
             // Outside the shape, the terrain is open up to the border of its chunk
             None => {
-                interior.interior_terrain_id != 0
+                include_terrain
+                    && interior.interior_terrain_id != 0
                     && INTERIOR_TERRAIN_WALKABLE_RANGE.contains(&offset_coord.x)
                     && INTERIOR_TERRAIN_WALKABLE_RANGE.contains(&offset_coord.z)
             }

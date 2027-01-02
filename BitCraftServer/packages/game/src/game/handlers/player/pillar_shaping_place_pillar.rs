@@ -9,7 +9,7 @@ use crate::messages::events::*;
 use crate::messages::game_util::ItemStack;
 use crate::{
     game::{
-        discovery::Discovery, entities::building_state::InventoryState, game_state, permission_helper,
+        dimensions, discovery::Discovery, entities::building_state::InventoryState, game_state, permission_helper,
         reducer_helpers::player_action_helpers::post_reducer_update_cargo,
     },
     messages::action_request::*,
@@ -92,6 +92,10 @@ fn reduce(
     let coordinates: LargeHexTile = request.coordinates.into();
     let player_mobile = unwrap_or_err!(ctx.db.mobile_entity_state().entity_id().find(actor_id), "Invalid player");
     let player_coord = player_mobile.coordinates();
+    if player_coord.dimension != dimensions::OVERWORLD {
+        return Err("Cannot add pillar decoration in interiors".into());
+    }
+
     let target_coord = coordinates.center_small_tile();
 
     if player_coord.distance_to(target_coord) > 3 {
