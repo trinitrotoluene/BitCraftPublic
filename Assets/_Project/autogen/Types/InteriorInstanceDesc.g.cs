@@ -46,6 +46,8 @@ namespace BitCraft.Spacetime
         public float MaxAngle;
         [DataMember(Name = "intertior_environment_id")]
         public int? IntertiorEnvironmentId;
+        [DataMember(Name = "interior_terrain_id")]
+        public int InteriorTerrainId;
 
         public InteriorInstanceDesc(
             int Id,
@@ -63,7 +65,8 @@ namespace BitCraft.Spacetime
             float MaxZoom,
             float MinAngle,
             float MaxAngle,
-            int? IntertiorEnvironmentId
+            int? IntertiorEnvironmentId,
+            int InteriorTerrainId
         )
         {
             this.Id = Id;
@@ -82,6 +85,7 @@ namespace BitCraft.Spacetime
             this.MinAngle = MinAngle;
             this.MaxAngle = MaxAngle;
             this.IntertiorEnvironmentId = IntertiorEnvironmentId;
+            this.InteriorTerrainId = InteriorTerrainId;
         }
 
         public InteriorInstanceDesc()

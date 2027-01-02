@@ -43,5 +43,23 @@ namespace BitCraft.Spacetime
 
         public PlayerHousingCustomizationState Customization => SpacetimeService.conn.Db.PlayerHousingCustomizationState.EntityId.Find(EntityId);
 
+        /// <summary>
+        /// Biome of the selected island theme of the house in the current dimension. Null if there is no island. The terrain chunk keeps the
+        /// biome that the server rules use. This searches all houses, so keep the result when you need it for many tiles.
+        /// </summary>
+        public static Biome? CurrentIslandBiome
+        {
+            get
+            {
+                var housing = Current;
+                if (housing == null || !Dimensions.CurrentDimension.HasInteriorTerrain)
+                {
+                    return null;
+                }
+                var islandId = housing.Customization?.IslandCollectibleId ?? 0; // 0 = default island
+                return (Biome?)SpacetimeService.conn.Db.HousingIslandDesc.CollectibleId.Find(islandId)?.Biome;
+            }
+        }
+
     }
 }

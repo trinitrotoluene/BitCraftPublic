@@ -1,6 +1,7 @@
 use bitcraft_macro::feature_gate;
 use std::time::Duration;
 
+use crate::game::dimensions;
 use crate::game::game_state;
 use crate::game::reducer_helpers::player_action_helpers;
 use crate::game::terrain_chunk::TerrainChunkCache;
@@ -70,6 +71,10 @@ fn reduce(ctx: &ReducerContext, actor_id: u64, request: &PlayerPavingDestroyTile
     // Verify distance to paving target
     let player_mobile = unwrap_or_err!(ctx.db.mobile_entity_state().entity_id().find(actor_id), "Invalid player");
     let player_coord = player_mobile.coordinates();
+    if player_coord.dimension != dimensions::OVERWORLD {
+        return Err("Cannot remove paving in interiors".into());
+    }
+
     let target_coord = request.coordinates.into();
 
     if player_coord.distance_to(target_coord) > 3 {

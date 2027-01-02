@@ -117,6 +117,7 @@ pub fn handle_destination_result_on_sender(ctx: &ReducerContext, request: Transf
                             entity_id: actor_id,
                             wall_collectible_id,
                             floor_collectible_id,
+                            island_collectible_id: 0,
                         });
                 }
             };

@@ -11,7 +11,12 @@ use crate::{
         handlers::player::player_housing_change_entrance,
         reducer_helpers::interior_helpers,
     },
-    messages::{action_request::ServerTeleportReason, components::*, generic::world_region_state},
+    messages::{
+        action_request::ServerTeleportReason,
+        components::*,
+        generic::world_region_state,
+        static_data::{interior_instance_desc, interior_network_desc, interior_shape_desc},
+    },
 };
 
 #[shared_table_reducer]
@@ -46,17 +51,24 @@ pub fn player_housing_update_impl(ctx: &ReducerContext, building_entity_id: u64)
 
         // The interior of an off-region house does not exist in this region, so it can't be rebuilt here
         let region = ctx.db.world_region_state().iter().next().unwrap();
-        if player_housing.rank != highest_rank && player_housing.region_index == region.region_index {
+        // The new exit leads to the entrance of the house, which can be a different building than the one of this request
+        let entrance_building_id = player_housing.entrance_building_entity_id;
+        let entrance_location = ctx.db.location_state().entity_id().find(entrance_building_id);
+        if player_housing.region_index == region.region_index
+            && (player_housing.rank != highest_rank || !is_interior_of_template(ctx, &player_housing, template_building_id))
+            && entrance_location.is_some()
+        {
             player_housing.expel_players_and_entities(ctx, ServerTeleportReason::PlayerHousingUnderMaintenance);
 
             let previous_network_id = player_housing.network_entity_id;
             let previous_exit_portal_id = player_housing.exit_portal_entity_id;
             // Create a BRAND NEW interior network in case we add new rooms or connections
-            let network_entity_id = interior_helpers::create_player_interior(ctx, template_building_id, building_entity_id)?;
+            let network_entity_id = interior_helpers::create_player_interior(ctx, template_building_id, entrance_building_id)?;
 
             // Update housing data
             player_housing.rank = highest_rank;
             player_housing.network_entity_id = network_entity_id;
+            let outside_dimension = entrance_location.unwrap().dimension;
             player_housing.exit_portal_entity_id = PlayerHousingState::find_portal_to_outside(ctx, network_entity_id, outside_dimension);
 
             // Transfer all furniture into matching dimensions
@@ -95,6 +107,30 @@ pub fn player_housing_update_impl(ctx: &ReducerContext, building_entity_id: u64)
     }
 
     Ok(())
+}
+
+fn is_interior_of_template(ctx: &ReducerContext, player_housing: &PlayerHousingState, template_building_id: i32) -> bool {
+    let Some(template) = ctx.db.interior_network_desc().building_id().find(template_building_id) else {
+        return true;
+    };
+    ctx.db
+        .dimension_description_state()
+        .dimension_network_entity_id()
+        .filter(player_housing.network_entity_id)
+        .all(|dimension| template.child_interior_instances.contains(&dimension.interior_instance_id))
+}
+
+/// Tile (0, 0) of the interior shape. Objects keep their position relative to it when a house gets a different interior.
+fn shape_origin(ctx: &ReducerContext, dimension: u32) -> SmallHexTile {
+    let description = ctx.db.dimension_description_state().dimension_id().find(dimension).unwrap();
+    let instance = ctx.db.interior_instance_desc().id().find(description.interior_instance_id).unwrap();
+    let shape = ctx.db.interior_shape_desc().id().find(instance.interior_shape_id).unwrap();
+    OffsetCoordinatesSmall {
+        x: -shape.min_x,
+        z: -shape.min_z,
+        dimension,
+    }
+    .into()
 }
 
 fn transfer_dimension_contents(
@@ -146,7 +182,7 @@ fn transfer_dimension_contents(
                 );
                 previous_portals.push((location, portal.destination_dimension));
                 previous_portals_entity_ids.push(location.entity_id);
-            } else {
+            } else if !PlayerHousingState::is_spawned_by_interior(ctx, location.entity_id, dimension_description.interior_instance_id) {
                 log::info!("previous entity {} => dimension {}", location.entity_id, location.dimension);
                 locations_map.insert(location.entity_id, location.dimension);
             }
@@ -219,20 +255,7 @@ fn transfer_dimension_contents(
     }
 
     // Add player housing entrance to known locations
-    let entrance_portal_offset = ctx
-        .db
-        .location_state()
-        .entity_id()
-        .find(new_network_exit_portal)
-        .unwrap()
-        .coordinates()
-        - ctx
-            .db
-            .location_state()
-            .entity_id()
-            .find(previous_network_exit_portal)
-            .unwrap()
-            .coordinates();
+    let entrance_portal_offset = shape_origin(ctx, target_dimension) - shape_origin(ctx, start_dimension);
     entrance_portal_offsets.insert(start_dimension, entrance_portal_offset);
 
     // Find all portals going to the entrance dimension

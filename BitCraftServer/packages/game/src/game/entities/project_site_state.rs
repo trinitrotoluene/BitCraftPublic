@@ -181,7 +181,7 @@ impl ProjectSiteState {
                     return Err("Can't build on this platform.".into());
                 }
 
-                if !game_state_filters::is_interior_tile_walkable(ctx, *coords) {
+                if !game_state_filters::is_interior_tile_buildable(ctx, *coords) {
                     return Err("Can't build outside interior".into());
                 }
 

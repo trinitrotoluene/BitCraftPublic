@@ -43,12 +43,14 @@ namespace BitCraft.Global
         public global::SpacetimeDB.Col<PlayerHousingCustomizationState, ulong> EntityId { get; }
         public global::SpacetimeDB.Col<PlayerHousingCustomizationState, int> WallCollectibleId { get; }
         public global::SpacetimeDB.Col<PlayerHousingCustomizationState, int> FloorCollectibleId { get; }
+        public global::SpacetimeDB.Col<PlayerHousingCustomizationState, int> IslandCollectibleId { get; }
 
         public PlayerHousingCustomizationStateCols(string tableName)
         {
             EntityId = new global::SpacetimeDB.Col<PlayerHousingCustomizationState, ulong>(tableName, "entity_id");
             WallCollectibleId = new global::SpacetimeDB.Col<PlayerHousingCustomizationState, int>(tableName, "wall_collectible_id");
             FloorCollectibleId = new global::SpacetimeDB.Col<PlayerHousingCustomizationState, int>(tableName, "floor_collectible_id");
+            IslandCollectibleId = new global::SpacetimeDB.Col<PlayerHousingCustomizationState, int>(tableName, "island_collectible_id");
         }
     }
 

@@ -566,10 +566,12 @@ namespace BitCraft
             InteriorEnvironmentDesc.RestoreDefaults();
 
             var curDimension = Dimensions.CurrentDimension;
-            if (curDimension.DimensionType == DimensionType.Overworld)
+            if (curDimension.DimensionType == DimensionType.Overworld || curDimension.HasInteriorTerrain)
             {
                 _camera.clearFlags = CameraClearFlags.Skybox;
                 GamePostProcessingVolume.gameObject.SetActive(true);
+                // Islands need this: AtmosphericManager lights only the overworld, and RestoreDefaults has reset the colors.
+                AtmosphericManager.Shared.UpdateSunlight(true);
             }
             else
             {

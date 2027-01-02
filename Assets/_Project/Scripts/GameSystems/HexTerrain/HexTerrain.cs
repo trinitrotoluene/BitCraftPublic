@@ -372,7 +372,7 @@ namespace BitCraft
             var go = InteriorMeshGenerator.Instance.CreateGameObjectForCurrentDimension(onFinished);
             if (go != null)
             {
-                SetMeshesEnabled(false);
+                SetMeshesEnabled(Dimensions.CurrentDimension.HasInteriorTerrain);
             }
         }
 

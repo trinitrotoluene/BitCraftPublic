@@ -303,7 +303,7 @@ public class MainSceneController : MonoBehaviour
 
     public void RefreshHexTerrain(Action onTerrainUpdateFinished = null)
     {
-        HexTerrain.SetMeshesEnabled(Dimensions.CurrentDimension.DimensionType == DimensionType.Overworld);
+        HexTerrain.SetMeshesEnabled(Dimensions.CurrentDimension.DimensionType == DimensionType.Overworld || Dimensions.CurrentDimension.HasInteriorTerrain);
         HexTerrain.ForceRefresh(onTerrainUpdateFinished);
     }
 

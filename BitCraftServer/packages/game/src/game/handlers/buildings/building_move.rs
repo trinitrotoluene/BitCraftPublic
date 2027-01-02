@@ -88,6 +88,16 @@ pub fn building_move(ctx: &ReducerContext, request: PlayerBuildingMoveRequest) -
         return Err("Interior portals cannot be moved".into());
     }
 
+    if player_housing.is_some() {
+        let dimension = unwrap_or_err!(
+            ctx.db.dimension_description_state().dimension_id().find(coordinates.dimension),
+            "Invalid dimension"
+        );
+        if PlayerHousingState::is_spawned_by_interior(ctx, building_entity_id, dimension.interior_instance_id) {
+            return Err("This building is part of the interior and can't be moved.".into());
+        }
+    }
+
     let mut terrain_cache = TerrainChunkCache::empty();
 
     // Validate that all new module positions are valid and within the same claim

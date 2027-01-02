@@ -2687,8 +2687,12 @@ public static partial class WorldPathFinder
     //Hard-coded to 1 chunk for performance reasons
     private static InteriorShapeDesc CachedInteriorShape;
     private static int CachedInteriorShapeId;
+    private static bool CachedInteriorHasTerrain;
     const int INTERIOR_CACHED_MAP_WIDTH = TerrainChunkState.Width * 3;
     const int INTERIOR_CACHED_MAP_HEIGHT = TerrainChunkState.Height * 3;
+    //Walkable range on terrain outside of the interior shape. Same as INTERIOR_TERRAIN_WALKABLE_RANGE on the server
+    const int INTERIOR_TERRAIN_MIN_WALKABLE = 3;
+    const int INTERIOR_TERRAIN_MAX_WALKABLE = 92;
     private static readonly FootprintType[,] InteriorFootprintMap = new FootprintType[INTERIOR_CACHED_MAP_WIDTH, INTERIOR_CACHED_MAP_HEIGHT];
 
     public static void CacheInterior()
@@ -2708,19 +2712,25 @@ public static partial class WorldPathFinder
             CachedInteriorShapeId = 0;
             return;
         }
-        if (instance.InteriorShapeId == CachedInteriorShapeId)
+        var hasTerrain = curDimension.HasInteriorTerrain;
+        if (instance.InteriorShapeId == CachedInteriorShapeId && hasTerrain == CachedInteriorHasTerrain)
         {
             return;
         }
 
         CachedInteriorShapeId = instance.InteriorShapeId;
+        CachedInteriorHasTerrain = hasTerrain;
         CachedInteriorShape = SpacetimeService.conn.Db.InteriorShapeDesc.Id.Find(CachedInteriorShapeId);
 
         for (int x = 0; x < INTERIOR_CACHED_MAP_WIDTH; x++)
         {
             for (int y = 0; y < INTERIOR_CACHED_MAP_HEIGHT; y++)
             {
-                InteriorFootprintMap[x, y] = FootprintType.Hitbox;
+                var isOpenTerrain = hasTerrain &&
+                    x >= INTERIOR_TERRAIN_MIN_WALKABLE && x <= INTERIOR_TERRAIN_MAX_WALKABLE &&
+                    y >= INTERIOR_TERRAIN_MIN_WALKABLE && y <= INTERIOR_TERRAIN_MAX_WALKABLE;
+                //Perimeter: players can walk there but can't build. Interior shapes only use Walkable and Hitbox
+                InteriorFootprintMap[x, y] = isOpenTerrain ? FootprintType.Perimeter : FootprintType.Hitbox;
             }
         }
 
@@ -2738,21 +2748,31 @@ public static partial class WorldPathFinder
         return IsInteriorTileWalkable_Raw(tile) | !IsInteriorStartTileWalkable;
     }
 
+    public static bool IsInteriorTileBuildable(SmallHexTile tile)
+    {
+        return CachedInteriorHasTerrain ? GetInteriorFootprintType(tile) == FootprintType.Walkable : IsInteriorTileWalkable(tile);
+    }
+
     private static bool IsInteriorTileWalkable_Raw(SmallHexTile tile)
+    {
+        return GetInteriorFootprintType(tile) != FootprintType.Hitbox;
+    }
+
+    private static FootprintType GetInteriorFootprintType(SmallHexTile tile)
     {
         if (CachedInteriorShape == null)
         {
-            return true;
+            return FootprintType.Walkable;
         }
         var oc = tile.Coordinates.ToOffsetCoordinates();
 
         //Note: we don't need to subtract interior shape's minx and minz here because both mesh and cached map are already offset
         if (oc.X < 0 || oc.X >= InteriorFootprintMap.GetUpperBound(0) || oc.Z < 0 || oc.Z >= InteriorFootprintMap.GetUpperBound(1))
         {
-            return false;
+            return FootprintType.Hitbox;
         }
 
-        return InteriorFootprintMap[oc.X, oc.Z] != FootprintType.Hitbox;
+        return InteriorFootprintMap[oc.X, oc.Z];
     }
     #endregion
     #endregion

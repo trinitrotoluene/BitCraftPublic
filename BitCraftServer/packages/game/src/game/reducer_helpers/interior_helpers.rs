@@ -20,12 +20,13 @@ use crate::{
     },
     herd_state, interior_collapse_trigger_state, interior_instance_desc, interior_network_desc, interior_portal_connections_desc,
     interior_shape_desc, interior_spawn_desc, interior_spawn_destroy_trigger_desc, interior_spawn_random_group_desc,
-    interior_spawned_resource_state, loot_chest_state,
+    interior_spawned_resource_state, interior_terrain_desc, loot_chest_state,
     messages::{
         action_request::ServerTeleportReason,
         components::{
             combat_dimension_state, deployable_collectible_state, deployable_state_v2, dungeon_state, mobile_entity_state, mounting_state,
-            player_state, CombatDimensionState, DungeonState, InteriorPlayerCountState, LostItemsState, MobileEntityState,
+            paved_tile_state, player_state, CombatDimensionState, DungeonState, InteriorPlayerCountState, LostItemsState,
+            MobileEntityState, PavedTileState,
         },
         game_util::DimensionType,
     },
@@ -216,6 +217,11 @@ pub fn delete_dimension_network(
         for entity in &entities {
             if ctx.db.loot_chest_state().entity_id().find(entity).is_some() {
                 loot_chest_helpers::delete_loot_chest(ctx, *entity);
+            }
+        }
+        for entity in &entities {
+            if ctx.db.paved_tile_state().entity_id().find(entity).is_some() {
+                PavedTileState::delete_paving(ctx, entity);
             }
         }
 
@@ -463,6 +469,16 @@ fn create_building_interior_internal(
                     cell,
                 );
             }
+        }
+        if interior_instance_desc.interior_terrain_id != 0 {
+            let terrain = unwrap_or_err!(
+                ctx.db.interior_terrain_desc().id().find(interior_instance_desc.interior_terrain_id),
+                "Invalid interior terrain"
+            );
+            chunk.original_elevations = terrain.elevations.clone();
+            chunk.elevations = terrain.elevations;
+            chunk.water_levels = terrain.water_levels;
+            chunk.water_body_types = terrain.water_body_types;
         }
         if ctx.db.terrain_chunk_state().try_insert(chunk).is_err() {
             return Err("Failed to insert terrain chunk".into());

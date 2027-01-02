@@ -110,7 +110,9 @@ namespace BitCraft
                         return;
                     }
                     var model = Instantiate(prefab, go.transform);
-                    var coord = new SmallHexTile(new OffsetCoordinates(-minX, -minZ, 0)).ToCenterPosition(ELEVATION, addFloatingOriginOffset: false);
+                    var origin = new SmallHexTile(new OffsetCoordinates(-minX, -minZ, dimensionDesc.DimensionId));
+                    var elevation = dimensionDesc.HasInteriorTerrain ? TerrainChunks.GetElevation(origin) : ELEVATION;
+                    var coord = origin.ToCenterPosition(elevation, addFloatingOriginOffset: false);
                     model.transform.localPosition = coord;
                     onAsyncLoadFinished();
                 });

@@ -534,6 +534,38 @@ namespace BitCraft.Tools
             finally { RenderTexture.active = oldRt; }
         }
 
+        // An interior has only one chunk. All tiles at its border are sea, so the chunks around it get the values of its first tile.
+        private void QueueSeaAroundInterior(ChunkCoordinates center)
+        {
+            var chunk = TerrainChunkState.Get(center);
+            if (chunk == null) return;
+
+            const int tileCount = TerrainChunkState.Width * TerrainChunkState.Height;
+            var biomes = Enumerable.Repeat(chunk.Biomes[0], tileCount).ToList();
+            var elevations = Enumerable.Repeat(chunk.Elevations[0], tileCount).ToList();
+            var waterLevels = Enumerable.Repeat(chunk.WaterLevels[0], tileCount).ToList();
+
+            // The low detail meshes reach one chunk further than the subscribed terrain
+            const int chunkRadius = SubscriptionQueries.TerrainChunkRadius + 1;
+            for (int x = -chunkRadius; x <= chunkRadius; x++)
+            {
+                for (int z = -chunkRadius; z <= chunkRadius; z++)
+                {
+                    if (x == 0 && z == 0) continue;
+                    _chunkQueue.Add(new TerrainChunkState
+                    {
+                        ChunkX = center.X + x,
+                        ChunkZ = center.Z + z,
+                        Dimension = center.Dimension,
+                        Biomes = biomes,
+                        Elevations = elevations,
+                        OriginalElevations = elevations,
+                        WaterLevels = waterLevels,
+                    });
+                }
+            }
+        }
+
         private IEnumerator ProcessChunkQueue()
         {
             yield return null; // Coalesce updates and wait for subscription application.
@@ -567,7 +599,12 @@ namespace BitCraft.Tools
                 foreach (var chunk in SpacetimeService.conn.Db.TerrainChunkState.Iter())
                     _chunkQueue.Add(chunk);
                 _refreshSubscribedTerrain = false;
+                if (DimensionDescriptionState.Get(center.Dimension)?.HasInteriorTerrain ?? false)
+                    QueueSeaAroundInterior(center);
             }
+
+            var hasInteriorTerrain = DimensionDescriptionState.Get(_subscribedTerrainDimension)?.HasInteriorTerrain ?? false;
+            var islandBiome = hasInteriorTerrain ? PlayerHousingState.CurrentIslandBiome : null;
 
             var bigHeightMapData = HeightMapData;
             var bigWaterHeightMapData = WaterHeightMapData;
@@ -613,6 +650,10 @@ namespace BitCraft.Tools
                         }
                         var waterLevel = chunk.GetWaterLevelInt(chunkIndex);
                         var biome = chunk.GetBiome(chunkIndex);
+                        if (hasInteriorTerrain)
+                        {
+                            biome = elevation < waterLevel ? Biome.Ocean : islandBiome ?? biome;
+                        }
                         var index = (TerrainChunkState.Height - localZ - 1) * TerrainChunkState.Width + localX; //We need to flip Z because Unity
 
 

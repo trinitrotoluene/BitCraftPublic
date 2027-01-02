@@ -7,7 +7,7 @@ use crate::{
         discovery::Discovery,
         game_state::{self, game_state_filters},
         handlers::{
-            player_vault::deployable_move_off_bounds::deployable_move_off_bounds,
+            player_vault::deployable_move_off_bounds::move_deployable_off_bounds,
             server::server_teleport_player::{teleport_player_timer, TeleportPlayerTimer},
         },
         reducer_helpers::interior_helpers,
@@ -17,7 +17,10 @@ use crate::{
         components::*,
         game_util::ItemType,
         generic::world_region_state,
-        static_data::{building_desc, player_housing_desc, BuildingCategory, BuildingFunction},
+        static_data::{
+            building_desc, building_spawn_desc, interior_spawn_desc, player_housing_desc, BuildingCategory, BuildingFunction,
+            BuildingSpawnType, InteriorSpawnType,
+        },
     },
     unwrap_or_err,
 };
@@ -108,6 +111,7 @@ impl PlayerHousingState {
                     && ctx.db.footprint_tile_state().entity_id().find(location.entity_id).is_none()
                     //Item piles are deleted
                     && ctx.db.dropped_inventory_state().entity_id().find(location.entity_id).is_none()
+                    && !Self::is_spawned_by_interior(ctx, location.entity_id, dimension_description.interior_instance_id)
                 {
                     // found a location with no portal associated to it, therefore the housing is not empty
                     // EDIT: There is a bug where orphaned locations can remain behind. For now, we will prevent the move if we find:
@@ -144,6 +148,33 @@ impl PlayerHousingState {
             }
         }
         true
+    }
+
+    /// Each interior spawns its own buildings (for example the gate, which spawns the dock) and pavement.
+    /// They are not contents of the house.
+    pub fn is_spawned_by_interior(ctx: &ReducerContext, entity_id: u64, interior_instance_id: i32) -> bool {
+        if let Some(paving) = ctx.db.paved_tile_state().entity_id().find(entity_id) {
+            return paving.related_entity_id != 0;
+        }
+        let building_entity_id = match ctx.db.footprint_tile_state().entity_id().find(entity_id) {
+            Some(footprint) => footprint.owner_entity_id,
+            None => entity_id,
+        };
+        if let Some(building) = ctx.db.building_state().entity_id().find(building_entity_id) {
+            return ctx
+                .db
+                .interior_spawn_desc()
+                .interior_instance_id()
+                .filter(interior_instance_id)
+                .filter(|spawn| spawn.spawn_type == InteriorSpawnType::Building)
+                .any(|spawn| {
+                    spawn.building_id == building.building_description_id
+                        || ctx.db.building_spawn_desc().building_id().filter(spawn.building_id).any(|nested| {
+                            nested.spawn_type == BuildingSpawnType::Building && nested.spawn_ids.contains(&building.building_description_id)
+                        })
+                });
+        }
+        false
     }
 
     pub fn get_all_player_housing_inventories(ctx: &ReducerContext, network_entity_id: u64) -> Vec<InventoryState> {
@@ -323,7 +354,7 @@ impl PlayerHousingState {
                     ctx.db.mounting_state().deployable_entity_id().delete(mobile.entity_id);
                     let mes = MobileEntityState::for_location(mobile.entity_id, teleport_oc_float, ctx.timestamp);
                     ctx.db.mobile_entity_state().entity_id().update(mes);
-                    let _ = deployable_move_off_bounds(ctx, mobile.entity_id);
+                    let _ = move_deployable_off_bounds(ctx, mobile.entity_id, None);
                 }
             }
 
@@ -455,6 +486,7 @@ impl PlayerHousingState {
                 entity_id: actor_id,
                 wall_collectible_id: 0,
                 floor_collectible_id: 0,
+                island_collectible_id: 0,
             });
         Ok(())
     }

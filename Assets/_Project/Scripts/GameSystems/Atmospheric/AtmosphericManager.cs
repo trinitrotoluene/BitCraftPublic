@@ -769,14 +769,7 @@ public class AtmosphericManager : MonoBehaviour
         //Update fog and directional light color for skybox shader -- TODO? How does it work now?
         //Shader.SetGlobalColor("_fogEndColor", _heightFogGlobal.fogColorEnd);
 
-        if (_dayNightCycle != null)
-        {
-            _directionalColor = _dayNightCycle.UpdateSunlight(_directionalColor, forceUpdate);
-        }
-#if BITCRAFT_HEIGHTFOG
-        _heightFogGlobal.directionalColor = _directionalColor;
-#endif
-        Shader.SetGlobalColor("_directionalColor", _directionalColor);
+        UpdateSunlight(forceUpdate);
 
         float t2 = Time.realtimeSinceStartup;
 
@@ -790,6 +783,18 @@ public class AtmosphericManager : MonoBehaviour
         _debugStats.biomeEndBlend = _jobOutput[5];
         _debugStats.globalBlend = _jobOutput[6];
 #endif
+    }
+
+    public void UpdateSunlight(bool forceUpdate)
+    {
+        if (_dayNightCycle != null)
+        {
+            _directionalColor = _dayNightCycle.UpdateSunlight(_directionalColor, forceUpdate);
+        }
+#if BITCRAFT_HEIGHTFOG
+        _heightFogGlobal.directionalColor = _directionalColor;
+#endif
+        Shader.SetGlobalColor("_directionalColor", _directionalColor);
     }
 
     private void LateUpdate()
@@ -837,7 +842,7 @@ public class AtmosphericManager : MonoBehaviour
         else
         {
             var instance = InteriorInstanceDesc.Get(curDimension.InteriorInstanceId);
-            _dayNightCycle.Sun.gameObject.SetActive(instance?.DefaultLighting ?? true);
+            _dayNightCycle.Sun.gameObject.SetActive((instance?.DefaultLighting ?? true) || curDimension.HasInteriorTerrain);
             PollEnvironment(true); //Update won't run, but we need to move "sun" to the correct position
         }
     }
