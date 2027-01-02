@@ -11267,6 +11267,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3372e8014a97352d589716ee298a2b01
+    m_Address: Sprites/GeneratedIcons/Other/Collectible/TropicalCanopyIsland
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 33790b8bfcf78d348b2740763ef2163c
     m_Address: ScriptableObjects/Resources/QuarryStoneLargeT9
     m_ReadOnly: 0
@@ -14867,6 +14872,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 44a7bdcfe013f379436b590a25f4dd69
+    m_Address: Sprites/GeneratedIcons/Other/Collectible/JungleIsland
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 44adfc06416e28a41beec42afe531f5d
     m_Address: Sprites/GeneratedIcons/Other/Cosmetics/MaskPattern/Pattern17Blue
     m_ReadOnly: 0
@@ -17539,6 +17549,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 51a7bb1f353512c4fb57092213d25fa7
     m_Address: Sprites/GeneratedIcons/Other/OldAnvil
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 51a863f82177bfce5e40867fe747fddc
+    m_Address: Sprites/GeneratedIcons/Other/Collectible/BreezyPlainsIsland
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -23797,6 +23812,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 70aee5c8342c4bf738d2b2a6523c5536
+    m_Address: Sprites/GeneratedIcons/Other/Collectible/PineWoodsIsland
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 70b3593dacb675048bfa78b5e44e227d
     m_Address: Prefabs/Placeables/EmbergrainPlanted
     m_ReadOnly: 0
@@ -27867,6 +27887,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 84b35bde8d3efb59393e4fd890621d91
+    m_Address: Sprites/GeneratedIcons/Other/Collectible/CalmForestIsland
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 84b4351f681bdb94dbbbf5db49de0c52
     m_Address: Sprites/GeneratedIcons/Items/UggoPirateHat
     m_ReadOnly: 0
@@ -28194,6 +28219,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8632e6a78c0a4094a94f8d4f9edf7457
     m_Address: Sprites/Buildings/CookingHut
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 863e74218778c4ac28ad3709ecca2401
+    m_Address: Sprites/GeneratedIcons/Other/Collectible/SwampIsland
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -32627,6 +32657,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9a837c727dd98b3c10bde300d1535426
+    m_Address: Sprites/GeneratedIcons/Other/Collectible/SapwoodsIsland
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9a878b7533915514e87f92401fad20a4
     m_Address: Sprites/GeneratedIcons/Items/Nails
     m_ReadOnly: 0
@@ -37007,6 +37042,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b1a77f15de8538874e618795abf7354b
+    m_Address: Sprites/GeneratedIcons/Other/Collectible/DesertedBeachIsland
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b1a84c972614cbe46b1459a0b47e5a59
     m_Address: Sprites/GeneratedIcons/Cargo/StoneBlock
     m_ReadOnly: 0
@@ -40627,6 +40667,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c416a336cb205e801c93abb1a32474a3
+    m_Address: Sprites/GeneratedIcons/Other/Collectible/VolcanicCragIsland
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c42bf2c8b78cf66419cfa896d1ae33be
     m_Address: Prefabs/Paving/BrokenStoneT9
     m_ReadOnly: 0
@@ -42014,6 +42059,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cb1a66445c07571449c33e4495b145f9
     m_Address: Sprites/GeneratedIcons/Other/Cosmetics/Hands/Hands_BasicGloves_C
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cb1b26b13973aec725db0d13a98d1b34
+    m_Address: Sprites/GeneratedIcons/Other/Collectible/TundraIsland
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -48982,6 +49032,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb8f2bffc3593256f0005933766fae87
+    m_Address: Sprites/GeneratedIcons/Other/Collectible/AutumnForestIsland
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: eb8f628deb98f694e8220eeb30f3e10d
     m_Address: Prefabs/Buildings/DecoWoodcraftAccentTable
     m_ReadOnly: 0
@@ -52964,6 +53019,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fe183eff17a33ef4e964b8cea3eb2866
     m_Address: Sprites/GeneratedIcons/Other/GeneratedIcons/Items/DaggersT1
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe24a6c49ab59407295921814a6e652e
+    m_Address: Sprites/GeneratedIcons/Other/Collectible/RockyGardenIsland
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

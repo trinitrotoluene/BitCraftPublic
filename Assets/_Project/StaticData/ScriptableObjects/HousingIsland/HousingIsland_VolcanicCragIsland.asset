@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4eaad9b0ecb79cf95cc258bcd67d9e2c, type: 3}
+  m_Name: HousingIsland_VolcanicCragIsland
+  m_EditorClassIdentifier: 
+  id: 1985366354
+  collectible: {fileID: 11400000, guid: 506c7599a70c684162772a8c1211d283, type: 2}
+  biome: {fileID: 11400000, guid: e4854f1a4f994548afc54412d5acdd09, type: 2}
+  environment: {fileID: 11400000, guid: 71235d8a381806fe918ee8078e1342b6, type: 2}
+  resourceClump: {fileID: 11400000, guid: 90a4201da2ad191da4c8716f7b0b198f, type: 2}

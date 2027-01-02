@@ -1,0 +1,542 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a33ff5da442419d8018a15245c0b8ae, type: 3}
+  m_Name: ResourceClump_HousingIslandJungleIsland
+  m_EditorClassIdentifier: 
+  id: 104625488
+  clumpName: Housing Island Jungle Island
+  placements:
+  - resource: {fileID: 11400000, guid: 736bc38736878545fb75d1a9fb9ba6ff, type: 2}
+    xz:
+      x: -12
+      z: 63
+    direction: 4
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: -16
+      z: 64
+    direction: 0
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: -17
+      z: 68
+    direction: 2
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: -16
+      z: 66
+    direction: 4
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: -9
+      z: 59
+    direction: 0
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: -8
+      z: 63
+    direction: 1
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: -8
+      z: 57
+    direction: 3
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: -11
+      z: 66
+    direction: 1
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: -8
+      z: 68
+    direction: 3
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: -16
+      z: 58
+    direction: 0
+  - resource: {fileID: 11400000, guid: 01a029fe16fb11601061021fd3cc3886, type: 2}
+    xz:
+      x: -3
+      z: 62
+    direction: 1
+  - resource: {fileID: 11400000, guid: 01a029fe16fb11601061021fd3cc3886, type: 2}
+    xz:
+      x: -11
+      z: 54
+    direction: 2
+  - resource: {fileID: 11400000, guid: 736bc38736878545fb75d1a9fb9ba6ff, type: 2}
+    xz:
+      x: 23
+      z: 70
+    direction: 3
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: 27
+      z: 64
+    direction: 4
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 18
+      z: 73
+    direction: 0
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 27
+      z: 65
+    direction: 1
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: 27
+      z: 69
+    direction: 2
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 24
+      z: 64
+    direction: 2
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 23
+      z: 66
+    direction: 2
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: 19
+      z: 63
+    direction: 3
+  - resource: {fileID: 11400000, guid: 01a029fe16fb11601061021fd3cc3886, type: 2}
+    xz:
+      x: 25
+      z: 62
+    direction: 4
+  - resource: {fileID: 11400000, guid: 01a029fe16fb11601061021fd3cc3886, type: 2}
+    xz:
+      x: 17
+      z: 78
+    direction: 0
+  - resource: {fileID: 11400000, guid: bd610150cf01dc55ca901c950bb620ba, type: 2}
+    xz:
+      x: 3
+      z: 24
+    direction: 4
+  - resource: {fileID: 11400000, guid: bd610150cf01dc55ca901c950bb620ba, type: 2}
+    xz:
+      x: 6
+      z: 30
+    direction: 5
+  - resource: {fileID: 11400000, guid: 724a1bccb6b124cfe50e2bbfbf3c587f, type: 2}
+    xz:
+      x: -2
+      z: 29
+    direction: 4
+  - resource: {fileID: 11400000, guid: 724a1bccb6b124cfe50e2bbfbf3c587f, type: 2}
+    xz:
+      x: 3
+      z: 34
+    direction: 4
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 0
+      z: 26
+    direction: 2
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 5
+      z: 25
+    direction: 4
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 2
+      z: 28
+    direction: 3
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 4
+      z: 27
+    direction: 3
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: -3
+      z: 27
+    direction: 5
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 3
+      z: 26
+    direction: 0
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 1
+      z: 30
+    direction: 4
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 6
+      z: 22
+    direction: 3
+  - resource: {fileID: 11400000, guid: 926b96bec5709857e52d7c9b4b5405a2, type: 2}
+    xz:
+      x: 9
+      z: 15
+    direction: 1
+  - resource: {fileID: 11400000, guid: 926b96bec5709857e52d7c9b4b5405a2, type: 2}
+    xz:
+      x: -6
+      z: 33
+    direction: 0
+  - resource: {fileID: 11400000, guid: 926b96bec5709857e52d7c9b4b5405a2, type: 2}
+    xz:
+      x: 15
+      z: 18
+    direction: 1
+  - resource: {fileID: 11400000, guid: 926b96bec5709857e52d7c9b4b5405a2, type: 2}
+    xz:
+      x: 15
+      z: 24
+    direction: 0
+  - resource: {fileID: 11400000, guid: 926b96bec5709857e52d7c9b4b5405a2, type: 2}
+    xz:
+      x: 18
+      z: 12
+    direction: 0
+  - resource: {fileID: 11400000, guid: 926b96bec5709857e52d7c9b4b5405a2, type: 2}
+    xz:
+      x: 27
+      z: 9
+    direction: 5
+  - resource: {fileID: 11400000, guid: 926b96bec5709857e52d7c9b4b5405a2, type: 2}
+    xz:
+      x: 27
+      z: 18
+    direction: 4
+  - resource: {fileID: 11400000, guid: 926b96bec5709857e52d7c9b4b5405a2, type: 2}
+    xz:
+      x: -3
+      z: 24
+    direction: 2
+  - resource: {fileID: 11400000, guid: 724a1bccb6b124cfe50e2bbfbf3c587f, type: 2}
+    xz:
+      x: 21
+      z: 20
+    direction: 0
+  - resource: {fileID: 11400000, guid: 724a1bccb6b124cfe50e2bbfbf3c587f, type: 2}
+    xz:
+      x: 29
+      z: 20
+    direction: 2
+  - resource: {fileID: 11400000, guid: 724a1bccb6b124cfe50e2bbfbf3c587f, type: 2}
+    xz:
+      x: 22
+      z: 17
+    direction: 3
+  - resource: {fileID: 11400000, guid: 724a1bccb6b124cfe50e2bbfbf3c587f, type: 2}
+    xz:
+      x: 21
+      z: 15
+    direction: 3
+  - resource: {fileID: 11400000, guid: 724a1bccb6b124cfe50e2bbfbf3c587f, type: 2}
+    xz:
+      x: 23
+      z: 21
+    direction: 2
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: 8
+      z: 19
+    direction: 2
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: 10
+      z: 17
+    direction: 3
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: 5
+      z: 21
+    direction: 1
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 0
+      z: 42
+    direction: 0
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 2
+      z: 22
+    direction: 3
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: 24
+      z: 10
+    direction: 2
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: 1
+      z: 41
+    direction: 3
+  - resource: {fileID: 11400000, guid: 01a029fe16fb11601061021fd3cc3886, type: 2}
+    xz:
+      x: 1
+      z: 27
+    direction: 3
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: 3
+      z: 21
+    direction: 5
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 0
+      z: 41
+    direction: 4
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: 9
+      z: 20
+    direction: 2
+  - resource: {fileID: 11400000, guid: 01a029fe16fb11601061021fd3cc3886, type: 2}
+    xz:
+      x: 6
+      z: 36
+    direction: 1
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 1
+      z: 42
+    direction: 1
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 1
+      z: 21
+    direction: 4
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 7
+      z: 33
+    direction: 2
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: 1
+      z: 35
+    direction: 3
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 2
+      z: 21
+    direction: 1
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: 1
+      z: 39
+    direction: 1
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: 19
+      z: 24
+    direction: 2
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 2
+      z: 40
+    direction: 0
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 2
+      z: 45
+    direction: 0
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: 6
+      z: 38
+    direction: 5
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 3
+      z: 49
+    direction: 2
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: 1
+      z: 48
+    direction: 3
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 6
+      z: 37
+    direction: 5
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 3
+      z: 43
+    direction: 0
+  - resource: {fileID: 11400000, guid: f9abde7cdbfbb8f57b2a50d6963bf513, type: 2}
+    xz:
+      x: 3
+      z: 40
+    direction: 0
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 0
+      z: 45
+    direction: 4
+  - resource: {fileID: 11400000, guid: 926b96bec5709857e52d7c9b4b5405a2, type: 2}
+    xz:
+      x: 6
+      z: 42
+    direction: 5
+  - resource: {fileID: 11400000, guid: 01a029fe16fb11601061021fd3cc3886, type: 2}
+    xz:
+      x: 33
+      z: 17
+    direction: 1
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 40
+      z: 12
+    direction: 4
+  - resource: {fileID: 11400000, guid: 01a029fe16fb11601061021fd3cc3886, type: 2}
+    xz:
+      x: 31
+      z: 18
+    direction: 5
+  - resource: {fileID: 11400000, guid: 01a029fe16fb11601061021fd3cc3886, type: 2}
+    xz:
+      x: 28
+      z: 21
+    direction: 3
+  - resource: {fileID: 11400000, guid: 0170a48a15102ff401d3cae38b5e9dc4, type: 2}
+    xz:
+      x: 7
+      z: 74
+    direction: 3
+  - resource: {fileID: 11400000, guid: 0170a48a15102ff401d3cae38b5e9dc4, type: 2}
+    xz:
+      x: 8
+      z: 70
+    direction: 4
+  - resource: {fileID: 11400000, guid: 0170a48a15102ff401d3cae38b5e9dc4, type: 2}
+    xz:
+      x: 2
+      z: 73
+    direction: 4
+  - resource: {fileID: 11400000, guid: 0170a48a15102ff401d3cae38b5e9dc4, type: 2}
+    xz:
+      x: 6
+      z: 73
+    direction: 4
+  - resource: {fileID: 11400000, guid: 0170a48a15102ff401d3cae38b5e9dc4, type: 2}
+    xz:
+      x: 10
+      z: 71
+    direction: 3
+  - resource: {fileID: 11400000, guid: 0170a48a15102ff401d3cae38b5e9dc4, type: 2}
+    xz:
+      x: 6
+      z: 72
+    direction: 2
+  - resource: {fileID: 11400000, guid: 0170a48a15102ff401d3cae38b5e9dc4, type: 2}
+    xz:
+      x: 6
+      z: 74
+    direction: 3
+  - resource: {fileID: 11400000, guid: 0170a48a15102ff401d3cae38b5e9dc4, type: 2}
+    xz:
+      x: 9
+      z: 70
+    direction: 4
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 5
+      z: 75
+    direction: 0
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 6
+      z: 71
+    direction: 4
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 4
+      z: 75
+    direction: 1
+  - resource: {fileID: 11400000, guid: 926b96bec5709857e52d7c9b4b5405a2, type: 2}
+    xz:
+      x: 0
+      z: 75
+    direction: 4
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 56
+      z: 26
+    direction: 0
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 58
+      z: 25
+    direction: 2
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 62
+      z: 27
+    direction: 2
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 62
+      z: 25
+    direction: 0
+  - resource: {fileID: 11400000, guid: 01a029fe16fb11601061021fd3cc3886, type: 2}
+    xz:
+      x: 66
+      z: 26
+    direction: 0
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 57
+      z: 28
+    direction: 2
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 60
+      z: 26
+    direction: 1
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 54
+      z: 29
+    direction: 0
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 54
+      z: 25
+    direction: 4
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 64
+      z: 24
+    direction: 5
+  - resource: {fileID: 11400000, guid: ed0fe0bf4b37f378fbeba0976239469e, type: 2}
+    xz:
+      x: 58
+      z: 23
+    direction: 5
+  - resource: {fileID: 11400000, guid: 724a1bccb6b124cfe50e2bbfbf3c587f, type: 2}
+    xz:
+      x: 49
+      z: 66
+    direction: 0
+  - resource: {fileID: 11400000, guid: 7ed6da9d7a74b420ff6344a13c26f3f6, type: 2}
+    xz:
+      x: 51
+      z: 63
+    direction: 1

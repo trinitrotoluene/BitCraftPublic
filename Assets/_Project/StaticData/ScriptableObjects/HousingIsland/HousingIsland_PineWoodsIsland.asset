@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4eaad9b0ecb79cf95cc258bcd67d9e2c, type: 3}
+  m_Name: HousingIsland_PineWoodsIsland
+  m_EditorClassIdentifier: 
+  id: 1056069404
+  collectible: {fileID: 11400000, guid: 0592e9f7c1970a77927ab2a02588d930, type: 2}
+  biome: {fileID: 11400000, guid: 0ab002e1ec7b7424b8d3244eb98ca321, type: 2}
+  environment: {fileID: 11400000, guid: 67b60e5f7284312f0d6cea10c7d21447, type: 2}
+  resourceClump: {fileID: 11400000, guid: 1ea7a3b83c637ddaf00a9392ed1d3460, type: 2}

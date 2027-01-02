@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4eaad9b0ecb79cf95cc258bcd67d9e2c, type: 3}
+  m_Name: HousingIsland_BreezyPlainsIsland
+  m_EditorClassIdentifier: 
+  id: 957269236
+  collectible: {fileID: 11400000, guid: 17e08281132742304cf68a0a4fe887c2, type: 2}
+  biome: {fileID: 11400000, guid: 7ac1484895c7cd748a30a9232d8d547a, type: 2}
+  environment: {fileID: 0}
+  resourceClump: {fileID: 11400000, guid: 1b33f2ecfaf8256a94768764c80f316f, type: 2}
