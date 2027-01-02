@@ -28,6 +28,7 @@ namespace BitCraft.UI.Randy
             CollectibleType.Title => "Title",
             CollectibleType.HousingFloor => "Floors",
             CollectibleType.HousingWalls => "Walls",
+            CollectibleType.HousingIsland => "Islands",
 
             _ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
         };
@@ -53,6 +54,7 @@ namespace BitCraft.UI.Randy
             CollectibleType.Crown => BasicIcons.Crown,
             CollectibleType.HousingFloor => BasicIcons.Hexagon,
             CollectibleType.HousingWalls => BasicIcons.House,
+            CollectibleType.HousingIsland => SimplifiedIcons.Geography,
 
             _ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
         };

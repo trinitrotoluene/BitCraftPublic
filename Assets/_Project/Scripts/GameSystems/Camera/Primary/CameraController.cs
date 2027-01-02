@@ -565,6 +565,7 @@ namespace BitCraft
         {
             InteriorEnvironmentDesc.RestoreDefaults();
 
+            int? environmentId = null;
             var curDimension = Dimensions.CurrentDimension;
             if (curDimension.DimensionType == DimensionType.Overworld || curDimension.HasInteriorTerrain)
             {
@@ -572,6 +573,7 @@ namespace BitCraft
                 GamePostProcessingVolume.gameObject.SetActive(true);
                 // Islands need this: AtmosphericManager lights only the overworld, and RestoreDefaults has reset the colors.
                 AtmosphericManager.Shared.UpdateSunlight(true);
+                environmentId = PlayerHousingState.CurrentIsland?.InteriorEnvironmentId;
             }
             else
             {
@@ -579,8 +581,12 @@ namespace BitCraft
 
                 var instance = InteriorInstanceDesc.Get(curDimension.InteriorInstanceId);
                 GamePostProcessingVolume.gameObject.SetActive(instance?.DefaultLighting ?? true);
+                environmentId = instance.IntertiorEnvironmentId;
+            }
 
-                var environment = InteriorEnvironmentDesc.Get(instance.IntertiorEnvironmentId ?? -1);
+            if (environmentId != null)
+            {
+                var environment = InteriorEnvironmentDesc.Get(environmentId.Value);
                 if (environment != null)
                 {
                     InteriorEnvironmentDesc.SaveDefaults();

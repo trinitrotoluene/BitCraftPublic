@@ -102,6 +102,11 @@ namespace BitCraft
             var customization = PlayerHousingState.Current?.Customization;
             ShowFloor(customization?.FloorCollectibleId ?? 0);
             ShowWalls(customization?.WallCollectibleId ?? 0);
+            HexTerrain.Instance.RefreshIslandBiome();
+            if (Dimensions.CurrentDimension.HasInteriorTerrain)
+            {
+                CameraController.Instance.UpdateSkyboxAndPostProcessing();
+            }
         }
 
         void ShowWalls(int collectibleId)

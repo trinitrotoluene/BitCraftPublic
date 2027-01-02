@@ -151,6 +151,11 @@ namespace BitCraft.Audio.Params
                     return IsInClaim() ? OutputSettlement : GetBiomeFromTiles();
 
                 case DimensionType.BuildingInterior:
+                    var islandBiome = PlayerHousingState.CurrentIslandBiome;
+                    if (islandBiome.HasValue)
+                    {
+                        return islandBiome.Value.ToString();
+                    }
                     return string.IsNullOrEmpty(_previouslyOutputParam) ? OutputNone : _previouslyOutputParam;
 
                 case DimensionType.AncientRuin or DimensionType.Dungeon:

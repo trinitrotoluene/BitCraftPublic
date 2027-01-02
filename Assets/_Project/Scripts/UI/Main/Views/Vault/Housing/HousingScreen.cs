@@ -12,6 +12,7 @@ namespace BitCraft.UI.Randy
             {
                 CollectibleType.HousingWalls,
                 CollectibleType.HousingFloor,
+                CollectibleType.HousingIsland,
             };
 
             protected override Element Render()

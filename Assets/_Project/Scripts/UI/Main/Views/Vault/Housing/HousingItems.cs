@@ -39,7 +39,7 @@ namespace BitCraft.UI.Randy
                         var collectible = Player.Local.Vault.Collectibles[i];
                         var collectibleDesc = CollectibleDesc.Get(collectible.Id);
 
-                        if (collectibleDesc.CollectibleType != CollectibleType.HousingWalls && collectibleDesc.CollectibleType != CollectibleType.HousingFloor)
+                        if (collectibleDesc.CollectibleType != CollectibleType.HousingWalls && collectibleDesc.CollectibleType != CollectibleType.HousingFloor && collectibleDesc.CollectibleType != CollectibleType.HousingIsland)
                         {
                             continue;
                         }
