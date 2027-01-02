@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4eaad9b0ecb79cf95cc258bcd67d9e2c, type: 3}
+  m_Name: HousingIsland_DesertIsland
+  m_EditorClassIdentifier: 
+  id: 922846927
+  collectible: {fileID: 11400000, guid: c8f38dd0e72fe8bf7cd03e31494a44b2, type: 2}
+  biome: {fileID: 11400000, guid: e4a5bdfa60ab7b8448704155793f17da, type: 2}
+  environment: {fileID: 11400000, guid: bc029f8be380f76dbda78c9b6ec0a822, type: 2}
+  resourceClump: {fileID: 11400000, guid: 5a3c561f854802c5d2ac12eeaed584e4, type: 2}
