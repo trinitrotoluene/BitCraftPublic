@@ -594,6 +594,11 @@ namespace BitCraft
                                 Debug.LogError($"Failed to load skybox material '{environment.SkyboxMaterial}'");
                                 return;
                             }
+                            // The player can leave before the material is loaded. The next dimension change loads its own skybox.
+                            if (Dimensions.IsChangingDimensions || Dimensions.CurrentDimension?.DimensionId != curDimension.DimensionId)
+                            {
+                                return;
+                            }
                             RenderSettings.skybox = mat;
                         });
                     }
