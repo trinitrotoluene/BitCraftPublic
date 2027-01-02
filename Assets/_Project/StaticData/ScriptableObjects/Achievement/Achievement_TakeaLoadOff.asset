@@ -17,6 +17,7 @@ MonoBehaviour:
   description: Acquire a housing deed to establish your very own house.
   rewards:
   - {fileID: 11400000, guid: 7e8bd71a40b5842b4ad83da9aa489410, type: 2}
+  - {fileID: 11400000, guid: 093af4e1f2090bee29b9b2d6e28af08f, type: 2}
   pointsReward: 10
   achievementPrerequisites: []
   skillRequirement:
