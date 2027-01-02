@@ -101,9 +101,12 @@ pub fn player_housing_update_impl(ctx: &ReducerContext, building_entity_id: u64)
                 player_housing,
                 crate::inter_module::InterModuleDestination::GlobalAndAllOtherRegions,
             );
+            // Old nodes moved with the contents. This also deletes them if the new interior has no terrain.
+            PlayerHousingState::replace_island_nodes(ctx, actor_id);
         }
     } else {
         PlayerHousingState::create_housing(ctx, actor_id, highest_rank, template_building_id, &building, outside_dimension)?;
+        PlayerHousingState::replace_island_nodes(ctx, actor_id);
     }
 
     Ok(())

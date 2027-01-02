@@ -31,7 +31,8 @@ use crate::{
         game_util::DimensionType,
     },
     portal_state, resource_clump_desc, resource_desc, resource_state, terrain_chunk_state, unwrap_or_err, BuildingPortalDesc,
-    FootprintTile, FootprintType, InteriorPortalConnectionsDesc, InteriorSpawnDesc, InteriorSpawnType, LocationState, TerrainCell,
+    FootprintTile, FootprintType, InteriorPortalConnectionsDesc, InteriorSpawnDesc, InteriorSpawnType, LocationState, ResourceClumpDesc,
+    TerrainCell,
 };
 
 use super::{
@@ -765,8 +766,41 @@ pub(crate) fn spawn_interior_resource(
 ) {
     let clump = ctx.db.resource_clump_desc().id().find(resource_clump_id).unwrap();
 
+    for (resource_id, coordinates, direction) in resource_clump_placements(ctx, &clump, location, spawn.direction) {
+        let entity_id = game_state::create_entity(ctx);
+        ResourceState::spawn(
+            ctx,
+            Some(entity_id),
+            resource_id,
+            coordinates,
+            direction,
+            ctx.db.resource_desc().id().find(resource_id).unwrap().max_health,
+            false,
+            true,
+        )
+        .unwrap();
+        ctx.db.interior_spawned_resource_state().insert(InteriorSpawnedResourceState {
+            entity_id,
+            interior_spawn_desc_id: spawn.id,
+            dimension_id: location.dimension,
+            destroy_trigger_completed: false,
+            original_resource_id: resource_id,
+        });
+        add_interior_collapse_trigger(ctx, spawn, entity_id, dimension_network_descriptor_id);
+    }
+}
+
+/// Resource id, coordinates and direction of each resource of a clump at this location.
+pub fn resource_clump_placements(
+    ctx: &ReducerContext,
+    clump: &ResourceClumpDesc,
+    location: OffsetCoordinatesSmall,
+    direction: i32,
+) -> Vec<(i32, SmallHexTile, i32)> {
+    let mut placements = Vec::with_capacity(clump.resource_id.len());
+
     let hex_coordinates = SmallHexTile::from(location);
-    let facing_direction = HexDirection::from(spawn.direction);
+    let facing_direction = HexDirection::from(direction);
     let default_footprint = vec![FootprintTile {
         x: 0,
         z: 0,
@@ -805,31 +839,11 @@ pub(crate) fn spawn_interior_resource(
             };
 
             if is_center {
-                let entity_id = game_state::create_entity(ctx);
-                ResourceState::spawn(
-                    ctx,
-                    Some(entity_id),
-                    resource_id,
-                    taken_coordinates,
-                    direction,
-                    ctx.db.resource_desc().id().find(resource_id).unwrap().max_health,
-                    false,
-                    true,
-                )
-                .unwrap();
-                ctx.db
-                    .interior_spawned_resource_state()
-                    .insert(InteriorSpawnedResourceState {
-                        entity_id,
-                        interior_spawn_desc_id: spawn.id,
-                        dimension_id: location.dimension,
-                        destroy_trigger_completed: false,
-                        original_resource_id: resource_id,
-                    });
-                add_interior_collapse_trigger(ctx, spawn, entity_id, dimension_network_descriptor_id);
+                placements.push((resource_id, taken_coordinates, direction));
             }
         }
     }
+    placements
 }
 
 pub fn handle_interior_spawn_resource_destroyed(
